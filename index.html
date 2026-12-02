@@ -114,6 +114,7 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .bar .lk{white-space:nowrap}@media(max-width:700px){.bar .t{display:none}.bar{gap:12px}.bar .lk{font-size:13px}}
 .ft{padding:28px 20px 40px;color:var(--mute);font-size:12px;text-align:center}
 .tl{position:absolute;top:14px;left:14px;display:flex;gap:6px;align-items:center;pointer-events:none}.tl .no{position:static}.rec{font-size:12px;font-weight:600;color:#fff;background:#111;padding:2px 8px;border-radius:10px;line-height:1.45}
+.cnt{position:absolute;right:12px;bottom:12px;left:auto;top:auto;width:auto;height:auto;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#111;background:#fff;padding:3px 9px;border-radius:12px;line-height:1.4;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.12)}.cnt svg{width:11px!important;height:11px!important;flex:none;fill:#d12;stroke:none}
 </style>
 </head>
 <body>
@@ -181,8 +182,8 @@ function render(){
    <div class="ph"><div class="trk">${ph.map((p,i)=>`<img src="img/${esc(p[0])}" alt="${esc(m.name)} ${i+1}" data-i="${i}" loading="lazy">`).join('')}</div>
    ${ph.length>1?`<button class="arr p" aria-label="이전 사진">${ic.p}</button><button class="arr x" aria-label="다음 사진">${ic.x}</button><div class="dots">${ph.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
    ${byVotes&&n?`<span class="rk">${ri+1}</span>`:''}<div class="tl">${REC.has(m.id)?'<span class="rec">대행사 추천</span>':''}<span class="no">${String(k+1).padStart(2,'0')}</span></div>
-   <button class="fav${k>-1?' on':''}" aria-label="선택" aria-pressed="${k>-1}">${ic.h}</button></div>
-   <div class="meta"><div><b>${esc(m.name)}</b><span class="sub">${esc(sub(m))}</span></div><div class="r"><span>${m.h}cm</span>${n?`<span class="vc">${ic.h}${n}</span>`:''}</div></div></article>`}).join(''):`<div class="empty">${onlySel?'하트를 눌러 모델을 선택해 주세요':'조건에 맞는 모델이 없습니다'}</div>`;
+   ${n?`<span class="cnt">${ic.h}${n}명 선택</span>`:''}<button class="fav${k>-1?' on':''}" aria-label="선택" aria-pressed="${k>-1}">${ic.h}</button></div>
+   <div class="meta"><div><b>${esc(m.name)}</b><span class="sub">${esc(sub(m))}</span></div><div class="r"><span>${m.h}cm</span></div></div></article>`}).join(''):`<div class="empty">${onlySel?'하트를 눌러 모델을 선택해 주세요':'조건에 맞는 모델이 없습니다'}</div>`;
   for(const t of document.querySelectorAll('.trk'))t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/t.clientWidth);t.parentNode.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
   if(lbM)lbVotes();
   if(listOn)renderList();
