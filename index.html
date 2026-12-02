@@ -182,7 +182,7 @@ function render(){
    <div class="ph"><div class="trk">${ph.map((p,i)=>`<img src="img/${esc(p[0])}" alt="${esc(m.name)} ${i+1}" data-i="${i}" loading="lazy">`).join('')}</div>
    ${ph.length>1?`<button class="arr p" aria-label="이전 사진">${ic.p}</button><button class="arr x" aria-label="다음 사진">${ic.x}</button><div class="dots">${ph.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
    ${byVotes&&n?`<span class="rk">${ri+1}</span>`:''}<div class="tl">${REC.has(m.id)?'<span class="rec">대행사 추천</span>':''}<span class="no">${String(k+1).padStart(2,'0')}</span></div>
-   ${n?`<span class="cnt">${ic.h}${n}명 선택</span>`:''}<button class="fav${k>-1?' on':''}" aria-label="선택" aria-pressed="${k>-1}">${ic.h}</button></div>
+   ${n?`<span class="cnt">${ic.h}+${n}</span>`:''}<button class="fav${k>-1?' on':''}" aria-label="선택" aria-pressed="${k>-1}">${ic.h}</button></div>
    <div class="meta"><div><b>${esc(m.name)}</b><span class="sub">${esc(sub(m))}</span></div><div class="r"><span>${m.h}cm</span></div></div></article>`}).join(''):`<div class="empty">${onlySel?'하트를 눌러 모델을 선택해 주세요':'조건에 맞는 모델이 없습니다'}</div>`;
   for(const t of document.querySelectorAll('.trk'))t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/t.clientWidth);t.parentNode.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
   if(lbM)lbVotes();
