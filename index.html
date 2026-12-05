@@ -139,6 +139,22 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .bar{flex-wrap:wrap;height:auto;padding-top:10px;row-gap:0}.bar .sp{flex-basis:100%;height:0}.bar .lk{height:42px}}
 .bar .lk.hl,.bar .lk.hl:hover,.bar .lk.hl.on{height:34px;padding:0 16px;border-radius:17px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}.bar .lk.hl.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--ink)}
 @media(max-width:700px){.bar .lk.hl,.bar .lk.hl:hover,.bar .lk.hl.on{height:32px;padding:0 13px;margin:5px 0}}
+
+/* 일정: 날짜 > 시간 > 에이전시 > 모델 */
+.snav{padding:18px 0 0}
+.sday{padding-top:44px}
+.sday h2{font-size:36px;font-weight:700;line-height:1.1;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.sday h2 .wd{font-size:20px;font-weight:600}
+.sday h2 small{margin-left:auto;font-size:14px;font-weight:500;color:var(--mute)}
+.sday.nt h2{font-size:26px}.sday h2 .dot{width:10px;height:10px;border-radius:5px}
+.slots{gap:14px;padding-top:16px}
+.slot{border-top:0;background:var(--tile);border-radius:14px;padding:16px 16px 18px}
+.when{margin-bottom:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.when b{font-size:15px;line-height:1;padding:8px 13px;border-radius:16px;background:var(--ink);color:var(--bg)}
+.when span{color:var(--ink);font-weight:500;font-size:13px;padding-left:2px}
+.sday.nt .when b{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pm .pi{background:var(--line);border-radius:4px}
+@media(max-width:700px){.sday{padding-top:36px}.sday h2{font-size:30px}.sday h2 .wd{font-size:18px}.sday.nt h2{font-size:22px}.slots{gap:10px}.slot{padding:12px 12px 14px}.ppl{gap:14px 8px}.pm{width:calc((100vw - 68px)/3)}}
 </style>
 </head>
 <body>
@@ -279,7 +295,7 @@ function renderSched(){
  const cn=s=>s.slots.reduce((a,x)=>a+x.m.length,0);
  const cd=(d,v)=>v?`${d} <em class="${v==='2nd'?'s2':''}">${v}</em>`:'';
  $('sch').innerHTML=`<nav class="snav">${SCH.map(s=>`<button class="chip" data-go="${s.k}">${s.dot?`<span class="dot ${s.dot}"></span>`:''}${esc(s.h)}${s.w?' '+s.w:''}<i>${cn(s)}</i></button>`).join('')}</nav>`+
- SCH.map(s=>`<div class="sday${s.k==='out'?' out':''}" id="sd-${s.k}"><h2>${s.dot?`<span class="dot ${s.dot}"></span>`:''}${esc(s.h)}${s.w?` <small>${s.w}요일</small>`:''}<small>${cn(s)}명</small></h2><div class="slots">`+
+ SCH.map(s=>`<div class="sday${s.k==='out'?' out':''}${s.dot?' nt':''}" id="sd-${s.k}"><h2>${s.dot?`<span class="dot ${s.dot}"></span>`:''}<span class="dn">${esc(s.h)}</span>${s.w?`<span class="wd">${s.w}요일</span>`:''}<small>${cn(s)}명</small></h2><div class="slots">`+
   s.slots.map(x=>`<div class="slot"><div class="when"><b>${esc(x.t)}</b><span>${esc(x.ag)}</span></div><div class="ppl">`+
    x.m.map(y=>{const m=M.find(q=>q.id===y[0]);if(!m)return'';const n=T[m.id].n;
     return `<button class="pm" data-id="${m.id}"><span class="pi"><img src="img/${esc(P[m.id][0][0])}" alt="${esc(m.name)}" loading="lazy">${n?`<span class="pc">${ic.h}+${n}</span>`:''}</span><b>${esc(m.name)}</b>${y[1]?`<span class="cd">${cd('1/4',y[1])} · ${cd('1/5',y[2])}</span>`:''}</button>`}).join('')+
