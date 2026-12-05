@@ -148,13 +148,13 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 .sday h2 .wd{font-size:20px;font-weight:600}
 .sday h2 small{margin-left:auto;font-size:14px;font-weight:500;color:var(--mute)}
 .sday.nt h2{font-size:26px}
-.slots{gap:36px 0;padding-top:22px;margin-left:-29px;overflow:hidden}
-.slot{border-top:0;padding:0 28px;border-left:1px solid var(--line)}
+.slots{gap:36px 0;padding-top:22px;margin-left:-28px;overflow:hidden}
+.slot{border-top:0;padding:0 28px;border-left:1px solid var(--line);margin-left:-1px}
 .when{margin-bottom:14px}
 .when b{font-size:22px;font-weight:700;line-height:1.2}
 .when span{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .sday.nt .when b{font-size:17px;font-weight:600}
-@media(max-width:700px){.sday{padding-top:36px}.sday h2{font-size:30px}.sday h2 .wd{font-size:18px}.sday.nt h2{font-size:22px}.slots{gap:28px 0;margin-left:-13px}.slot{padding:0 12px}.when b{font-size:20px}.sday.nt .when b{font-size:16px}.ppl{gap:14px 8px}.pm{width:calc((100vw - 70px)/3)}}
+@media(max-width:700px){.sday{padding-top:36px}.sday h2{font-size:30px}.sday h2 .wd{font-size:18px}.sday.nt h2{font-size:22px}.slots{gap:28px 0;margin-left:-12px}.slot{padding:0 12px}.when b{font-size:20px}.sday.nt .when b{font-size:16px}.ppl{gap:14px 8px}.pm{width:calc((100vw - 70px)/3)}}
 /* 메뉴: 피팅 일정 보기 · 전체 모델 리스트 · 취합 */
 .tabs{display:flex;gap:26px;align-self:stretch}
 .tab{position:relative;height:100%;font-size:15px;color:var(--mute);white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
@@ -166,6 +166,15 @@ button:focus-visible,a:focus-visible{outline:1px solid var(--ink);outline-offset
 body[data-view=sched] .tools,body[data-view=list] .tools{display:none}
 @media(max-width:900px){.bar .t{display:none}}
 @media(max-width:700px){.bar{flex-wrap:wrap;height:auto;padding:10px 14px 0;gap:0 12px}.bar .sp{display:none;flex-basis:auto}.tabs{flex-basis:100%;gap:22px;height:44px;margin-top:4px}.tab{font-size:15px}.tools{flex-basis:100%;gap:18px;border-top:1px solid var(--line)}.bar .lk{height:40px}}
+
+/* 가부킹 현황 */
+.hold{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;padding:20px 0 16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hold strong{font-size:15px;font-weight:700}
+.hold span{color:var(--mute)}.hold span b{color:var(--ink);font-weight:700;margin-right:8px}.hold em{font-style:normal;color:var(--ink);font-weight:600}
+.hold .s2,.hold .s2 em,.pm .cd em.s2{font-style:normal;color:light-dark(#c8102e,#ff6b6b);font-weight:600}
+.snav{padding-top:12px}
+.card.outx .trk img,.out .pm img{filter:brightness(.38) grayscale(.5);opacity:1}
+.ox{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-size:15px;font-weight:600;pointer-events:none}
 </style>
 </head>
 <body>
@@ -228,11 +237,11 @@ function render(){
   $('bS').textContent='선택 '+sel.length;$('bS').classList.toggle('on',onlySel);$('bR').classList.toggle('on',byVotes);
   $('selbar').classList.toggle('open',onlySel&&!schedOn&&!listOn);
   $('sm').textContent=sel.length?'내 선택 '+sel.length+'명':'선택한 모델이 없습니다';
-  $('grid').innerHTML=v.length?v.map((m,ri)=>{const ph=P[m.id],k=sel.indexOf(m.id),n=T[m.id].n;return `<article class="card${k>-1?' sel':''}" data-id="${m.id}">
+  $('grid').innerHTML=v.length?v.map((m,ri)=>{const ph=P[m.id],k=sel.indexOf(m.id),n=T[m.id].n;return `<article class="card${k>-1?' sel':''}${OUT.has(m.id)?' outx':''}" data-id="${m.id}">
    <div class="ph"><div class="trk">${ph.map((p,i)=>`<img src="img/${esc(p[0])}" alt="${esc(m.name)} ${i+1}" data-i="${i}" loading="lazy">`).join('')}</div>
    ${ph.length>1?`<button class="arr p" aria-label="이전 사진">${ic.p}</button><button class="arr x" aria-label="다음 사진">${ic.x}</button><div class="dots">${ph.map((p,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
    ${byVotes&&n?`<span class="rk">${ri+1}</span>`:''}<div class="tl">${REC.has(m.id)?'<span class="rec">대행사 추천</span>':''}<span class="no">${String(k+1).padStart(2,'0')}</span></div>
-   ${n?`<span class="pc">${ic.h}+${n}</span>`:''}<button class="fav${k>-1?' on':''}" aria-label="선택" aria-pressed="${k>-1}">${ic.h}</button></div>
+   ${n?`<span class="pc">${ic.h}+${n}</span>`:''}${OUT.has(m.id)?'<span class="ox">촬영 불가</span>':''}<button class="fav${k>-1?' on':''}" aria-label="선택" aria-pressed="${k>-1}">${ic.h}</button></div>
    <div class="meta"><div><b>${esc(m.name)}</b><span class="sub">${esc(sub(m))}</span></div><div class="r"><span>${m.h}cm</span></div></div></article>`}).join(''):`<div class="empty">${onlySel?'하트를 눌러 모델을 선택해 주세요':'조건에 맞는 모델이 없습니다'}</div>`;
   for(const t of document.querySelectorAll('.trk'))t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/t.clientWidth);t.parentNode.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
   if(lbM)lbVotes();
@@ -296,13 +305,16 @@ const SCH=[
   {t:'12월 출국',ag:'에이셋',m:[['ella-taylor']]},
   {t:'1/5 출국',ag:'에이셋',m:[['leyna-douin']]},
   {t:'입국일 변경 · 1월 중순',ag:'디투앤디',m:[['sofi']]}]}];
+const OUT=new Set(SCH.find(s=>s.k==='out').slots.flatMap(x=>x.m.map(y=>y[0])));
 const SCH_IDS=SCH.flatMap(s=>s.slots.flatMap(x=>x.m.map(y=>y[0])));
 let schedOn=false;
 const navList=()=>schedOn?SCH_IDS.map(id=>M.find(m=>m.id===id)).filter(Boolean):visible();
 function renderSched(){
  const cn=s=>s.slots.reduce((a,x)=>a+x.m.length,0);
  const cd=(d,v)=>v?`${d} <em class="${v==='2nd'?'s2':''}">${v}</em>`:'';
- $('sch').innerHTML=`<nav class="snav">${SCH.map(s=>`<button class="chip" data-go="${s.k}">${s.dot?`<span class="dot ${s.dot}"></span>`:''}${esc(s.h)}${s.w?' '+s.w:''}<i>${cn(s)}</i></button>`).join('')}</nav>`+
+ const hc=(i,v)=>SCH.reduce((a,s)=>a+s.slots.reduce((b,x)=>b+x.m.filter(y=>y[i]===v).length,0),0);
+ const hl=(d,i)=>`<span><b>${d}</b>1st <em>${hc(i,'1st')}</em> · <i class="s2">2nd <em>${hc(i,'2nd')}</em></i></span>`;
+ $('sch').innerHTML=`<div class="hold"><strong>가부킹 현황</strong>${hl('1/4',1)}${hl('1/5',2)}</div><nav class="snav">${SCH.map(s=>`<button class="chip" data-go="${s.k}">${s.dot?`<span class="dot ${s.dot}"></span>`:''}${esc(s.h)}${s.w?' '+s.w:''}<i>${cn(s)}</i></button>`).join('')}</nav>`+
  SCH.map(s=>`<div class="sday${s.k==='out'?' out':''}${s.dot?' nt':''}" id="sd-${s.k}"><h2>${s.dot?`<span class="dot ${s.dot}"></span>`:''}<span class="dn">${esc(s.h)}</span>${s.w?`<span class="wd">${s.w}요일</span>`:''}<small>${cn(s)}명</small></h2><div class="slots">`+
   s.slots.map(x=>`<div class="slot"><div class="when"><b>${esc(x.t)}</b><span>${esc(x.ag)}</span></div><div class="ppl">`+
    x.m.map(y=>{const m=M.find(q=>q.id===y[0]);if(!m)return'';const n=T[m.id].n;
