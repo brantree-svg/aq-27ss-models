@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>AQ 27SS LOOKBOOK PROPOSAL</title>
+<style>
+@font-face{font-family:'BarlowC';src:url('barlowc-600.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'PretendardP';src:url('pretendard-300.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'PretendardP';src:url('pretendard-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PretendardP';src:url('pretendard-700.woff2') format('woff2');font-weight:700;font-display:swap}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;-webkit-text-size-adjust:100%}
+#view{position:fixed;inset:0;overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform-origin:50% 50%}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#000;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
+#stage section.on{opacity:1;visibility:visible;transition:opacity .28s ease}
+#stage.boot section,#stage.gs section,#stage.gs section.on{transition:none}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+.hs{position:absolute;cursor:zoom-in;transition:background .2s ease}
+.hs:hover{background:rgba(255,255,255,.08)}
+svg{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
+svg text{pointer-events:auto}
+.din{font-family:'DIN Condensed','BarlowC',sans-serif;font-weight:700}
+.kr{font-family:'Apple SD Gothic Neo','PretendardP',sans-serif;font-weight:400}
+.hv{font-family:'Helvetica Neue',Helvetica,Arial,'PretendardP',sans-serif;font-weight:400}
+.hg{font-family:'Helvetica Neue','PretendardP',sans-serif;font-weight:300}
+.b{font-weight:700}
+.ui{font-family:'PretendardP',Arial,sans-serif;font-size:13px;line-height:20px;font-weight:400;color:#fff}
+.nav{position:fixed;top:0;bottom:0;width:9vw;min-width:56px;border:0;padding:0;background:transparent;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center}
+.nav svg{position:static;width:44px;height:44px;padding:8px;box-sizing:border-box;border-radius:22px;background:rgba(0,0,0,.55);stroke:#fff;pointer-events:none}
+.nav:hover svg{background:#fff;stroke:#000}
+.nav[disabled]{visibility:hidden}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+body.hint #next svg{animation:nudge 1s ease-in-out 3}
+#prev{left:0}#next{right:0}
+#bar{position:fixed;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.12);z-index:5}
+#bar i{display:block;height:2px;width:0;background:#fff;transition:width .28s ease}
+#hud{position:fixed;right:12px;bottom:10px;z-index:6;display:flex;gap:12px;align-items:center}
+#pg{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75)}
+#hud button{width:44px;height:44px;padding:12px;box-sizing:border-box;border:0;border-radius:22px;background:rgba(0,0,0,.55);cursor:pointer}
+#hud button svg{position:static;width:20px;height:20px;stroke:#fff;display:block;pointer-events:none}
+#hud button:hover{background:#fff}#hud button:hover svg{stroke:#000}
+#fs .in{display:none}body.fs #fs .in{display:block}body.fs #fs .out{display:none}
+#hud,.nav{transition:opacity .3s ease}
+body.idle #hud,body.idle .nav{opacity:0;pointer-events:none}
+#lb.off,#rot.off{display:none}
+#rot{position:fixed;left:50%;top:14px;margin-left:-22px;width:44px;height:44px;padding:10px;box-sizing:border-box;border-radius:22px;z-index:15;background:#fff}
+#rot svg{position:static;width:24px;height:24px;stroke:#000;display:block;animation:turn 1.6s ease-in-out infinite}
+@keyframes turn{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(-90deg)}}
+#lb{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.95);color:#fff}
+#lb img{position:absolute;left:50%;top:50%;max-width:92vw;max-height:82vh;transform:translate(-50%,-52%);cursor:zoom-out}
+#lb .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center}
+#lb .cap span{display:block}#lbc{color:rgba(255,255,255,.7)}
+#lb button{position:absolute;background:transparent;border:0;width:60px;height:60px;padding:14px;box-sizing:border-box;cursor:pointer}
+#lb button svg{position:static;width:32px;height:32px;stroke:#fff;display:block;pointer-events:none}
+#lbp{left:4px;top:50%;margin-top:-30px}#lbn{right:4px;top:50%;margin-top:-30px}#lbx{right:6px;top:6px}
+::selection{background:#fff;color:#000}
+button:focus{outline:none}
+.nav:focus-visible svg,#hud button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#stage section,#stage section.on,#bar i,#hud,.nav,.hs{transition:none!important}body.hint #next svg,#rot svg{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage" class="boot">
+<section id="s1">
+<img class="bg" data-src="p01.jpg" alt="">
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="hg" x="817.7" y="893.2" font-size="35.0" fill="#ffffff" textLength="284.6" lengthAdjust="spacingAndGlyphs">CREATIVE PROPOSAL</tspan></text><text xml:space="preserve"><tspan class="hg" x="866.7" y="848.0" font-size="22.0" fill="#ffffff" textLength="186.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER</tspan></text></svg>
+</section>
+<section id="s2">
+<img class="bg" data-src="p02.jpg" alt="">
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="406.0" y="561.2" font-size="100.0" fill="#ffffff" textLength="1108.0" lengthAdjust="spacingAndGlyphs">MINIMAL / PREMIUM / FASHIONABLE</tspan></text><text xml:space="preserve"><tspan class="kr" x="735.7" y="613.9" font-size="30.0" fill="#ffffff" textLength="129.8" lengthAdjust="spacingAndGlyphs">심플하지만</tspan><tspan class="hv" x="865.5" y="613.9" font-size="30.0"> </tspan><tspan class="kr" x="873.8" y="613.9" font-size="30.0" fill="#ffffff" textLength="103.8" lengthAdjust="spacingAndGlyphs">볼드하게</tspan><tspan class="hv" x="977.6" y="613.9" font-size="30.0" fill="#ffffff" textLength="16.7" lengthAdjust="spacingAndGlyphs">, </tspan><tspan class="kr" x="994.3" y="613.9" font-size="30.0" fill="#ffffff" textLength="103.8" lengthAdjust="spacingAndGlyphs">패션적인</tspan><tspan class="hv" x="1098.1" y="613.9" font-size="30.0"> </tspan><tspan class="kr" x="1106.4" y="613.9" font-size="30.0" fill="#ffffff" textLength="77.8" lengthAdjust="spacingAndGlyphs">언어로</tspan></text></svg>
+</section>
+<section id="s3">
+<img class="bg" data-src="p03.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z03_02.jpg" style="left:0.0px;top:117.5px;width:1016.7px;height:583.7px"></div>
+<div class="hs" data-zoom="1" data-full="z03_03.jpg" style="left:766.4px;top:117.5px;width:1038.4px;height:583.7px"></div>
+<div class="hs" data-zoom="1" data-full="z03_04.jpg" style="left:116.3px;top:491.1px;width:1038.4px;height:583.8px"></div>
+<div class="hs" data-zoom="1" data-full="z03_05.jpg" style="left:904.4px;top:491.1px;width:1015.6px;height:583.8px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">A</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s4">
+<img class="bg" data-src="p04.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z04_02.jpg" style="left:151.5px;top:118.2px;width:1618.1px;height:909.6px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">A</tspan></text></svg>
+</section>
+<section id="s5">
+<img class="bg" data-src="p05.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z05_02.jpg" style="left:151.5px;top:118.2px;width:1618.1px;height:909.6px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">A</tspan></text></svg>
+</section>
+<section id="s6">
+<img class="bg" data-src="p06.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z06_02.jpg" style="left:151.5px;top:118.2px;width:1618.1px;height:909.6px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">A</tspan></text></svg>
+</section>
+<section id="s7">
+<img class="bg" data-src="p07.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z07_02.jpg" style="left:151.5px;top:118.2px;width:1618.1px;height:909.6px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">A</tspan></text></svg>
+</section>
+<section id="s8">
+<img class="bg" data-src="p08.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z08_02.jpg" style="left:1185.2px;top:709.4px;width:235.2px;height:294.0px"></div>
+<div class="hs" data-zoom="1" data-full="z08_03.jpg" style="left:878.8px;top:709.4px;width:294.1px;height:294.0px"></div>
+<div class="hs" data-zoom="1" data-full="z08_04.jpg" style="left:476.5px;top:709.4px;width:389.9px;height:294.0px"></div>
+<div class="hs" data-zoom="1" data-full="z08_05.jpg" style="left:72.8px;top:709.4px;width:391.3px;height:294.0px"></div>
+<div class="hs" data-zoom="1" data-full="z08_06.jpg" style="left:1432.8px;top:709.4px;width:391.1px;height:294.0px"></div>
+<div class="hs" data-zoom="1" data-full="z08_07.jpg" style="left:777.0px;top:133.8px;width:364.7px;height:275.0px"></div>
+<div class="hs" data-zoom="1" data-full="z08_08.jpg" style="left:403.4px;top:133.8px;width:366.6px;height:275.0px"></div>
+<div class="hs" data-zoom="1" data-full="z08_09.jpg" style="left:31.8px;top:133.8px;width:364.6px;height:275.0px"></div>
+<div class="hs" data-zoom="1" data-full="z08_10.jpg" style="left:1148.6px;top:133.8px;width:366.0px;height:275.0px"></div>
+<div class="hs" data-zoom="1" data-full="z08_11.jpg" style="left:1521.6px;top:133.8px;width:366.6px;height:275.0px"></div>
+<div class="hs" data-zoom="1" data-full="z08_12.jpg" style="left:73.7px;top:416.7px;width:286.7px;height:286.7px"></div>
+<div class="hs" data-zoom="1" data-full="z08_13.jpg" style="left:367.8px;top:416.7px;width:382.3px;height:286.7px"></div>
+<div class="hs" data-zoom="1" data-full="z08_14.jpg" style="left:1146.6px;top:416.7px;width:381.6px;height:286.7px"></div>
+<div class="hs" data-zoom="1" data-full="z08_15.jpg" style="left:757.6px;top:416.7px;width:381.5px;height:286.7px"></div>
+<div class="hs" data-zoom="1" data-full="z08_16.jpg" style="left:1536.3px;top:416.7px;width:286.7px;height:286.7px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="53.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="289.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / STUDIO</tspan></text><text xml:space="preserve"><tspan class="kr b" x="385.6" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">수지구</tspan><tspan class="hv b" x="463.4" y="79.8" font-size="30.0"> </tspan><tspan class="kr b" x="471.8" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">고기동</tspan></text></svg>
+</section>
+<section id="s9">
+<img class="bg" data-src="p09.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z09_02.jpg" style="left:7.5px;top:236.3px;width:735.1px;height:413.3px"></div>
+<div class="hs" data-zoom="1" data-full="z09_03.jpg" style="left:591.3px;top:236.3px;width:735.1px;height:413.3px"></div>
+<div class="hs" data-zoom="1" data-full="z09_04.jpg" style="left:1177.4px;top:236.3px;width:735.1px;height:413.3px"></div>
+<div class="hs" data-zoom="1" data-full="z09_05.jpg" style="left:7.5px;top:590.4px;width:735.1px;height:413.3px"></div>
+<div class="hs" data-zoom="1" data-full="z09_06.jpg" style="left:591.3px;top:590.4px;width:735.1px;height:413.3px"></div>
+<div class="hs" data-zoom="1" data-full="z09_07.jpg" style="left:1177.4px;top:590.4px;width:735.1px;height:413.3px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">B</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s10">
+<img class="bg" data-src="p10.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z10_02.jpg" style="left:229.6px;top:152.8px;width:1461.9px;height:821.9px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">B</tspan></text></svg>
+</section>
+<section id="s11">
+<img class="bg" data-src="p11.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z11_02.jpg" style="left:229.6px;top:152.8px;width:1461.9px;height:821.9px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">B</tspan></text></svg>
+</section>
+<section id="s12">
+<img class="bg" data-src="p12.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z12_02.jpg" style="left:229.6px;top:152.8px;width:1461.9px;height:821.9px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">B</tspan></text></svg>
+</section>
+<section id="s13">
+<img class="bg" data-src="p13.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z13_02.jpg" style="left:229.6px;top:152.8px;width:1461.9px;height:821.9px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">B</tspan></text></svg>
+</section>
+<section id="s14">
+<img class="bg" data-src="p14.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z14_02.jpg" style="left:229.6px;top:152.8px;width:1461.9px;height:821.9px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">B</tspan></text></svg>
+</section>
+<section id="s15">
+<img class="bg" data-src="p15.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z15_02.jpg" style="left:232.8px;top:154.9px;width:1454.4px;height:817.7px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">B</tspan></text></svg>
+</section>
+<section id="s16">
+<img class="bg" data-src="p16.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z16_02.jpg" style="left:1318.3px;top:207.3px;width:261.3px;height:326.8px"></div>
+<div class="hs" data-zoom="1" data-full="z16_03.jpg" style="left:1587.8px;top:207.3px;width:261.2px;height:326.8px"></div>
+<div class="hs" data-zoom="1" data-full="z16_04.jpg" style="left:523.4px;top:207.3px;width:261.2px;height:326.8px"></div>
+<div class="hs" data-zoom="1" data-full="z16_05.jpg" style="left:1048.8px;top:207.3px;width:261.3px;height:326.8px"></div>
+<div class="hs" data-zoom="1" data-full="z16_06.jpg" style="left:1105.3px;top:545.9px;width:261.3px;height:326.8px"></div>
+<div class="hs" data-zoom="1" data-full="z16_07.jpg" style="left:836.0px;top:545.9px;width:261.2px;height:326.8px"></div>
+<div class="hs" data-zoom="1" data-full="z16_08.jpg" style="left:792.8px;top:207.3px;width:247.8px;height:326.8px"></div>
+<div class="hs" data-zoom="1" data-full="z16_09.jpg" style="left:84.2px;top:207.3px;width:430.9px;height:326.8px"></div>
+<div class="hs" data-zoom="1" data-full="z16_10.jpg" style="left:1374.7px;top:545.9px;width:245.0px;height:326.8px"></div>
+<div class="hs" data-zoom="1" data-full="z16_11.jpg" style="left:568.1px;top:545.9px;width:261.1px;height:326.8px"></div>
+<div class="hs" data-zoom="1" data-full="z16_12.jpg" style="left:300.2px;top:545.9px;width:261.1px;height:326.8px"></div>
+<div class="hs" data-zoom="1" data-full="z16_13.jpg" style="left:30.8px;top:545.9px;width:261.2px;height:326.8px"></div>
+<div class="hs" data-zoom="1" data-full="z16_14.jpg" style="left:1627.9px;top:545.9px;width:261.3px;height:326.8px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="53.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="289.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / STUDIO</tspan></text><text xml:space="preserve"><tspan class="kr b" x="372.6" y="79.8" font-size="30.0" fill="#ffffff" textLength="103.8" lengthAdjust="spacingAndGlyphs">동대문구</tspan><tspan class="hv b" x="476.4" y="79.8" font-size="30.0"> </tspan><tspan class="kr b" x="484.8" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">전농동</tspan></text></svg>
+</section>
+<section id="s17">
+<img class="bg" data-src="p17.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z17_02.jpg" style="left:180.4px;top:110.0px;width:917.4px;height:515.8px"></div>
+<div class="hs" data-zoom="1" data-full="z17_03.jpg" style="left:823.8px;top:110.0px;width:917.3px;height:515.8px"></div>
+<div class="hs" data-zoom="1" data-full="z17_04.jpg" style="left:178.9px;top:563.7px;width:917.3px;height:515.8px"></div>
+<div class="hs" data-zoom="1" data-full="z17_05.jpg" style="left:822.2px;top:563.7px;width:917.4px;height:515.8px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">C</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s18">
+<img class="bg" data-src="p18.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z18_02.jpg" style="left:96.4px;top:109.0px;width:1727.2px;height:971.0px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">C</tspan></text></svg>
+</section>
+<section id="s19">
+<img class="bg" data-src="p19.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z19_02.jpg" style="left:72.4px;top:81.1px;width:1776.3px;height:998.6px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="hv b" x="37.8" y="65.4" font-size="25.0" fill="#ffffff" textLength="236.5" lengthAdjust="spacingAndGlyphs">CREATIVE MARKET</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">C</tspan></text></svg>
+</section>
+<section id="s20">
+<img class="bg" data-src="p20.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z20_02.jpg" style="left:72.0px;top:81.1px;width:1776.0px;height:998.5px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="hv b" x="37.8" y="65.4" font-size="25.0" fill="#ffffff" textLength="236.5" lengthAdjust="spacingAndGlyphs">CREATIVE MARKET</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">C</tspan></text></svg>
+</section>
+<section id="s21">
+<img class="bg" data-src="p21.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z21_02.jpg" style="left:72.0px;top:81.1px;width:1776.0px;height:998.4px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="hv b" x="37.8" y="65.4" font-size="25.0" fill="#ffffff" textLength="236.5" lengthAdjust="spacingAndGlyphs">CREATIVE MARKET</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">C</tspan></text></svg>
+</section>
+<section id="s22">
+<img class="bg" data-src="p22.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z22_02.jpg" style="left:1506.6px;top:179.5px;width:380.5px;height:356.8px"></div>
+<div class="hs" data-zoom="1" data-full="z22_03.jpg" style="left:36.8px;top:558.4px;width:287.7px;height:359.6px"></div>
+<div class="hs" data-zoom="1" data-full="z22_04.jpg" style="left:341.0px;top:558.4px;width:287.6px;height:359.6px"></div>
+<div class="hs" data-zoom="1" data-full="z22_05.jpg" style="left:1532.7px;top:477.3px;width:354.8px;height:443.4px"></div>
+<div class="hs" data-zoom="1" data-full="z22_06.jpg" style="left:1246.5px;top:561.1px;width:269.8px;height:359.6px"></div>
+<div class="hs" data-zoom="1" data-full="z22_07.jpg" style="left:960.3px;top:561.1px;width:269.8px;height:359.6px"></div>
+<div class="hs" data-zoom="1" data-full="z22_08.jpg" style="left:645.1px;top:522.9px;width:298.8px;height:397.8px"></div>
+<div class="hs" data-zoom="1" data-full="z22_09.jpg" style="left:1015.5px;top:179.5px;width:476.1px;height:356.8px"></div>
+<div class="hs" data-zoom="1" data-full="z22_10.jpg" style="left:33.6px;top:179.5px;width:475.7px;height:356.8px"></div>
+<div class="hs" data-zoom="1" data-full="z22_11.jpg" style="left:524.3px;top:179.5px;width:476.2px;height:356.8px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="53.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="289.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / STUDIO</tspan></text><text xml:space="preserve"><tspan class="kr b" x="385.6" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">강북구</tspan><tspan class="hv b" x="463.4" y="79.8" font-size="30.0"> </tspan><tspan class="kr b" x="471.8" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">미아동</tspan></text></svg>
+</section>
+<section id="s23">
+<img class="bg" data-src="p23.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z23_02.jpg" style="left:223.2px;top:620.7px;width:715.5px;height:402.3px"></div>
+<div class="hs" data-zoom="1" data-full="z23_03.jpg" style="left:982.4px;top:620.7px;width:715.5px;height:402.3px"></div>
+<div class="hs" data-zoom="1" data-full="z23_04.jpg" style="left:223.2px;top:189.7px;width:715.5px;height:402.2px"></div>
+<div class="hs" data-zoom="1" data-full="z23_05.jpg" style="left:982.4px;top:189.7px;width:715.5px;height:402.2px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">D</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s24">
+<img class="bg" data-src="p24.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z24_02.jpg" style="left:425.6px;top:277.9px;width:1069.9px;height:601.6px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">D</tspan></text></svg>
+</section>
+<section id="s25">
+<img class="bg" data-src="p25.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z25_02.jpg" style="left:425.6px;top:277.9px;width:1069.9px;height:601.6px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">D</tspan></text></svg>
+</section>
+<section id="s26">
+<img class="bg" data-src="p26.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z26_02.jpg" style="left:425.6px;top:277.9px;width:1069.9px;height:601.6px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">D</tspan></text></svg>
+</section>
+<section id="s27">
+<img class="bg" data-src="p27.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z27_02.jpg" style="left:425.6px;top:277.9px;width:1069.9px;height:601.6px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">D</tspan></text></svg>
+</section>
+<section id="s28">
+<img class="bg" data-src="p28.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z28_01.jpg" style="left:443.0px;top:128.5px;width:338.6px;height:422.3px"></div>
+<div class="hs" data-zoom="1" data-full="z28_02.jpg" style="left:790.1px;top:128.5px;width:338.6px;height:422.3px"></div>
+<div class="hs" data-zoom="1" data-full="z28_03.jpg" style="left:790.5px;top:578.2px;width:337.9px;height:422.2px"></div>
+<div class="hs" data-zoom="1" data-full="z28_04.jpg" style="left:443.4px;top:578.2px;width:337.9px;height:422.2px"></div>
+<div class="hs" data-zoom="1" data-full="z28_05.jpg" style="left:1483.6px;top:128.5px;width:337.8px;height:422.3px"></div>
+<div class="hs" data-zoom="1" data-full="z28_06.jpg" style="left:1137.2px;top:127.5px;width:337.9px;height:424.4px"></div>
+<div class="hs" data-zoom="1" data-full="z28_07.jpg" style="left:1137.6px;top:578.2px;width:338.6px;height:422.2px"></div>
+<div class="hs" data-zoom="1" data-full="z28_08.jpg" style="left:1485.5px;top:578.2px;width:337.8px;height:422.2px"></div>
+<div class="hs" data-zoom="1" data-full="z28_09.jpg" style="left:96.7px;top:128.5px;width:337.8px;height:422.3px"></div>
+<div class="hs" data-zoom="1" data-full="z28_10.jpg" style="left:96.7px;top:578.2px;width:337.8px;height:422.2px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="55.0" y="75.2" font-size="30.0" fill="#ffffff" textLength="289.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / STUDIO</tspan></text><text xml:space="preserve"><tspan class="kr b" x="385.3" y="78.4" font-size="30.0" fill="#ffffff" textLength="51.9" lengthAdjust="spacingAndGlyphs">중구</tspan><tspan class="hv b" x="437.2" y="78.4" font-size="30.0"> </tspan><tspan class="kr b" x="445.5" y="78.4" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">황학동</tspan></text></svg>
+</section>
+<section id="s29">
+<img class="bg" data-src="p29.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z29_01.jpg" style="left:963.3px;top:0.0px;width:956.7px;height:1080.0px"></div>
+<div class="hs" data-zoom="1" data-full="z29_02.jpg" style="left:0.0px;top:0.0px;width:968.5px;height:1080.0px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="641.1" y="563.2" font-size="109.0" fill="#ffffff" textLength="637.8" lengthAdjust="spacingAndGlyphs">QUEIT LUXURY LIFE</tspan></text><text xml:space="preserve"><tspan class="kr" x="740.4" y="617.9" font-size="30.0" fill="#ffffff" textLength="51.9" lengthAdjust="spacingAndGlyphs">여행</tspan><tspan class="hv" x="792.3" y="617.9" font-size="30.0" fill="#ffffff" textLength="16.7" lengthAdjust="spacingAndGlyphs">, </tspan><tspan class="kr" x="808.9" y="617.9" font-size="30.0" fill="#ffffff" textLength="77.8" lengthAdjust="spacingAndGlyphs">온전히</tspan><tspan class="hv" x="886.8" y="617.9" font-size="30.0"> </tspan><tspan class="kr" x="895.1" y="617.9" font-size="30.0" fill="#ffffff" textLength="77.8" lengthAdjust="spacingAndGlyphs">나만을</tspan><tspan class="hv" x="973.0" y="617.9" font-size="30.0"> </tspan><tspan class="kr" x="981.3" y="617.9" font-size="30.0" fill="#ffffff" textLength="51.9" lengthAdjust="spacingAndGlyphs">위한</tspan><tspan class="hv" x="1033.2" y="617.9" font-size="30.0"> </tspan><tspan class="kr" x="1041.6" y="617.9" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">조용한</tspan><tspan class="hv" x="1119.4" y="617.9" font-size="30.0"> </tspan><tspan class="kr" x="1127.7" y="617.9" font-size="30.0" fill="#ffffff" textLength="51.9" lengthAdjust="spacingAndGlyphs">휴식</tspan></text></svg>
+</section>
+<section id="s30">
+<img class="bg" data-src="p30.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z30_02.jpg" style="left:0.0px;top:219.1px;width:771.9px;height:444.6px"></div>
+<div class="hs" data-zoom="1" data-full="z30_03.jpg" style="left:563.8px;top:219.1px;width:790.8px;height:444.6px"></div>
+<div class="hs" data-zoom="1" data-full="z30_04.jpg" style="left:856.5px;top:576.3px;width:790.9px;height:444.6px"></div>
+<div class="hs" data-zoom="1" data-full="z30_05.jpg" style="left:271.0px;top:576.3px;width:790.9px;height:444.6px"></div>
+<div class="hs" data-zoom="1" data-full="z30_06.jpg" style="left:1149.2px;top:219.1px;width:770.8px;height:444.6px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">E</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s31">
+<img class="bg" data-src="p31.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z31_02.jpg" style="left:184.4px;top:132.8px;width:1551.2px;height:872.1px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">E</tspan></text></svg>
+</section>
+<section id="s32">
+<img class="bg" data-src="p32.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z32_02.jpg" style="left:184.4px;top:132.8px;width:1551.2px;height:872.1px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">E</tspan></text></svg>
+</section>
+<section id="s33">
+<img class="bg" data-src="p33.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z33_02.jpg" style="left:184.4px;top:132.5px;width:1552.3px;height:872.7px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">E</tspan></text></svg>
+</section>
+<section id="s34">
+<img class="bg" data-src="p34.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z34_02.jpg" style="left:184.4px;top:132.8px;width:1551.2px;height:872.1px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">E</tspan></text></svg>
+</section>
+<section id="s35">
+<img class="bg" data-src="p35.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z35_02.jpg" style="left:184.4px;top:132.8px;width:1551.2px;height:872.1px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">E</tspan></text></svg>
+</section>
+<section id="s36">
+<img class="bg" data-src="p36.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z36_02.jpg" style="left:1693.7px;top:157.5px;width:212.4px;height:264.7px"></div>
+<div class="hs" data-zoom="1" data-full="z36_03.jpg" style="left:1420.4px;top:704.5px;width:448.0px;height:264.7px"></div>
+<div class="hs" data-zoom="1" data-full="z36_04.jpg" style="left:505.3px;top:704.5px;width:448.4px;height:264.7px"></div>
+<div class="hs" data-zoom="1" data-full="z36_05.jpg" style="left:51.6px;top:704.5px;width:444.5px;height:264.7px"></div>
+<div class="hs" data-zoom="1" data-full="z36_06.jpg" style="left:962.9px;top:704.5px;width:448.3px;height:264.7px"></div>
+<div class="hs" data-zoom="1" data-full="z36_07.jpg" style="left:13.9px;top:157.5px;width:397.1px;height:264.7px"></div>
+<div class="hs" data-zoom="1" data-full="z36_08.jpg" style="left:417.0px;top:157.5px;width:397.0px;height:264.7px"></div>
+<div class="hs" data-zoom="1" data-full="z36_09.jpg" style="left:820.1px;top:157.5px;width:212.3px;height:264.7px"></div>
+<div class="hs" data-zoom="1" data-full="z36_10.jpg" style="left:1475.3px;top:157.5px;width:212.4px;height:264.7px"></div>
+<div class="hs" data-zoom="1" data-full="z36_11.jpg" style="left:1038.5px;top:157.5px;width:212.4px;height:264.7px"></div>
+<div class="hs" data-zoom="1" data-full="z36_12.jpg" style="left:1257.0px;top:157.5px;width:212.3px;height:264.7px"></div>
+<div class="hs" data-zoom="1" data-full="z36_13.jpg" style="left:973.6px;top:430.4px;width:446.1px;height:265.9px"></div>
+<div class="hs" data-zoom="1" data-full="z36_14.jpg" style="left:55.5px;top:430.4px;width:453.4px;height:265.9px"></div>
+<div class="hs" data-zoom="1" data-full="z36_15.jpg" style="left:515.9px;top:430.4px;width:448.2px;height:265.9px"></div>
+<div class="hs" data-zoom="1" data-full="z36_16.jpg" style="left:1652.3px;top:430.4px;width:213.3px;height:265.9px"></div>
+<div class="hs" data-zoom="1" data-full="z36_17.jpg" style="left:1429.5px;top:430.4px;width:213.3px;height:265.9px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="53.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="289.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / STUDIO</tspan></text><text xml:space="preserve"><tspan class="kr b" x="385.6" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">강북구</tspan><tspan class="hv b" x="463.4" y="79.8" font-size="30.0"> </tspan><tspan class="kr b" x="471.8" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">미아동</tspan></text></svg>
+</section>
+<section id="s37">
+<img class="bg" data-src="p37.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z37_02.jpg" style="left:151.0px;top:213.6px;width:632.5px;height:355.6px"></div>
+<div class="hs" data-zoom="1" data-full="z37_03.jpg" style="left:825.7px;top:213.6px;width:632.5px;height:355.6px"></div>
+<div class="hs" data-zoom="1" data-full="z37_04.jpg" style="left:1500.3px;top:213.5px;width:269.8px;height:355.8px"></div>
+<div class="hs" data-zoom="1" data-full="z37_05.jpg" style="left:462.9px;top:618.1px;width:632.5px;height:355.5px"></div>
+<div class="hs" data-zoom="1" data-full="z37_06.jpg" style="left:1146.9px;top:618.1px;width:632.5px;height:355.5px"></div>
+<div class="hs" data-zoom="1" data-full="z37_07.jpg" style="left:141.7px;top:618.0px;width:269.7px;height:355.7px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">F</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s38">
+<img class="bg" data-src="p38.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z38_02.jpg" style="left:353.9px;top:243.7px;width:1213.3px;height:682.0px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">F</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s39">
+<img class="bg" data-src="p39.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z39_02.jpg" style="left:353.9px;top:243.7px;width:1213.3px;height:682.0px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">F</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s40">
+<img class="bg" data-src="p40.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z40_02.jpg" style="left:701.9px;top:243.5px;width:517.3px;height:682.4px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">F</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s41">
+<img class="bg" data-src="p41.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z41_02.jpg" style="left:353.9px;top:243.7px;width:1213.3px;height:682.0px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">F</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s42">
+<img class="bg" data-src="p42.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z42_02.jpg" style="left:353.9px;top:243.7px;width:1213.3px;height:682.0px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">F</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s43">
+<img class="bg" data-src="p43.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z43_02.jpg" style="left:701.3px;top:243.5px;width:517.4px;height:682.4px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">F</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s44">
+<img class="bg" data-src="p44.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z44_02.jpg" style="left:1198.3px;top:145.5px;width:283.2px;height:283.2px"></div>
+<div class="hs" data-zoom="1" data-full="z44_03.jpg" style="left:918.3px;top:145.5px;width:283.2px;height:283.2px"></div>
+<div class="hs" data-zoom="1" data-full="z44_04.jpg" style="left:969.9px;top:433.2px;width:424.9px;height:283.2px"></div>
+<div class="hs" data-zoom="1" data-full="z44_05.jpg" style="left:1398.9px;top:433.2px;width:375.1px;height:283.2px"></div>
+<div class="hs" data-zoom="1" data-full="z44_06.jpg" style="left:543.1px;top:721.4px;width:377.6px;height:283.2px"></div>
+<div class="hs" data-zoom="1" data-full="z44_07.jpg" style="left:588.7px;top:433.8px;width:377.1px;height:283.2px"></div>
+<div class="hs" data-zoom="1" data-full="z44_08.jpg" style="left:1486.0px;top:145.5px;width:377.1px;height:283.2px"></div>
+<div class="hs" data-zoom="1" data-full="z44_09.jpg" style="left:161.4px;top:720.8px;width:377.6px;height:283.2px"></div>
+<div class="hs" data-zoom="1" data-full="z44_10.jpg" style="left:58.0px;top:145.5px;width:424.4px;height:283.2px"></div>
+<div class="hs" data-zoom="1" data-full="z44_11.jpg" style="left:924.8px;top:721.4px;width:424.8px;height:283.2px"></div>
+<div class="hs" data-zoom="1" data-full="z44_12.jpg" style="left:1353.8px;top:721.4px;width:424.4px;height:283.2px"></div>
+<div class="hs" data-zoom="1" data-full="z44_13.jpg" style="left:488.1px;top:145.5px;width:424.4px;height:283.2px"></div>
+<div class="hs" data-zoom="1" data-full="z44_14.jpg" style="left:160.2px;top:433.2px;width:424.4px;height:283.2px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="53.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="289.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / STUDIO</tspan></text><text xml:space="preserve"><tspan class="kr b" x="385.6" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">수지구</tspan><tspan class="hv b" x="463.4" y="79.8" font-size="30.0"> </tspan><tspan class="kr b" x="471.8" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">고기동</tspan></text></svg>
+</section>
+<section id="s45">
+<img class="bg" data-src="p45.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z45_02.jpg" style="left:1011.5px;top:597.6px;width:778.8px;height:437.8px"></div>
+<div class="hs" data-zoom="1" data-full="z45_03.jpg" style="left:281.0px;top:597.6px;width:778.8px;height:437.8px"></div>
+<div class="hs" data-zoom="1" data-full="z45_04.jpg" style="left:6.9px;top:204.6px;width:778.8px;height:437.8px"></div>
+<div class="hs" data-zoom="1" data-full="z45_05.jpg" style="left:571.3px;top:204.6px;width:778.8px;height:437.8px"></div>
+<div class="hs" data-zoom="1" data-full="z45_06.jpg" style="left:1135.4px;top:204.6px;width:778.8px;height:437.8px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">G</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text></svg>
+</section>
+<section id="s46">
+<img class="bg" data-src="p46.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z46_02.jpg" style="left:252.8px;top:180.1px;width:1414.4px;height:795.2px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">G</tspan></text></svg>
+</section>
+<section id="s47">
+<img class="bg" data-src="p47.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z47_02.jpg" style="left:252.8px;top:180.1px;width:1414.4px;height:795.2px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">G</tspan></text></svg>
+</section>
+<section id="s48">
+<img class="bg" data-src="p48.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z48_02.jpg" style="left:252.8px;top:181.1px;width:1414.4px;height:795.2px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">G</tspan></text></svg>
+</section>
+<section id="s49">
+<img class="bg" data-src="p49.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z49_02.jpg" style="left:322.2px;top:230.7px;width:1276.7px;height:717.8px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">G</tspan></text></svg>
+</section>
+<section id="s50">
+<img class="bg" data-src="p50.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z50_02.jpg" style="left:252.8px;top:181.1px;width:1414.4px;height:795.2px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="51.1" lengthAdjust="spacingAndGlyphs">G</tspan></text></svg>
+</section>
+<section id="s51">
+<img class="bg" data-src="p51.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z51_02.jpg" style="left:966.3px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z51_03.jpg" style="left:35.2px;top:549.1px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z51_04.jpg" style="left:1587.6px;top:549.1px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z51_05.jpg" style="left:655.9px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z51_06.jpg" style="left:1587.1px;top:159.3px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z51_07.jpg" style="left:1277.2px;top:549.1px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z51_08.jpg" style="left:345.5px;top:549.1px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z51_09.jpg" style="left:345.5px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z51_10.jpg" style="left:1277.2px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z51_11.jpg" style="left:35.2px;top:159.3px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z51_12.jpg" style="left:966.3px;top:549.1px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z51_13.jpg" style="left:655.9px;top:549.1px;width:297.3px;height:371.6px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="53.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="289.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / STUDIO</tspan></text><text xml:space="preserve"><tspan class="kr b" x="398.6" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">경기도</tspan><tspan class="hv b" x="476.4" y="79.8" font-size="30.0"> </tspan><tspan class="kr b" x="484.8" y="79.8" font-size="30.0" fill="#ffffff" textLength="51.9" lengthAdjust="spacingAndGlyphs">김포</tspan></text></svg>
+</section>
+<section id="s52">
+<img class="bg" data-src="p52.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="z52_02.jpg" style="left:966.3px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z52_03.jpg" style="left:35.2px;top:549.1px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z52_04.jpg" style="left:655.9px;top:549.1px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z52_05.jpg" style="left:655.9px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z52_06.jpg" style="left:1587.1px;top:159.3px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z52_07.jpg" style="left:966.3px;top:549.1px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z52_08.jpg" style="left:345.5px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z52_09.jpg" style="left:1276.7px;top:549.1px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z52_10.jpg" style="left:35.2px;top:159.3px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z52_11.jpg" style="left:345.5px;top:549.1px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z52_12.jpg" style="left:1276.7px;top:159.3px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="z52_13.jpg" style="left:1587.1px;top:549.1px;width:297.2px;height:371.6px"></div>
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="53.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="289.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / STUDIO</tspan></text><text xml:space="preserve"><tspan class="kr b" x="398.6" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">경기도</tspan><tspan class="hv b" x="476.4" y="79.8" font-size="30.0"> </tspan><tspan class="kr b" x="484.8" y="79.8" font-size="30.0" fill="#ffffff" textLength="51.9" lengthAdjust="spacingAndGlyphs">김포</tspan></text></svg>
+</section>
+<section id="s53">
+<img class="bg" data-src="p53.jpg" alt="">
+<svg viewBox="0 0 1920 1080" aria-label="slide text"><text xml:space="preserve"><tspan class="din" x="880.3" y="561.2" font-size="100.0" fill="#ffffff" textLength="159.4" lengthAdjust="spacingAndGlyphs">E.O.D</tspan></text></svg>
+</section>
+</div></div>
+<button class="nav" id="prev" aria-label="previous"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="nav" id="next" aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<div id="bar"><i></i></div>
+<div id="hud" class="ui"><span id="pg"></span><button id="fs" type="button" aria-label="fullscreen"><svg class="out" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="in" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button></div>
+<div id="rot" class="off" aria-label="rotate"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></div>
+<div id="lb" class="ui off"><img alt=""><div class="cap"><span id="lbc"></span><span id="lbd"></span></div><button id="lbp" type="button" aria-label="previous"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="lbn" type="button" aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button id="lbx" type="button" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script>
+(function () {
+  var G = !!(window.gsap && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
+  var N = 53, cur = 1, stage = document.getElementById('stage'), secs = stage.querySelectorAll('section');
+  var bar = document.querySelector('#bar i'), prevB = document.getElementById('prev'), nextB = document.getElementById('next');
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = document.getElementById('lbc'), lbDesc = document.getElementById('lbd'), lbSet = [], lbIdx = 0;
+  var pg = document.getElementById('pg'), fsBtn = document.getElementById('fs'), rot = document.getElementById('rot');
+  var canFs = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'scale(' + s + ')';
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    rot.className = (coarse && window.innerHeight > window.innerWidth ? '' : 'off');
+  }
+  function load(n) {
+    for (var k = n - 2; k <= n + 2; k++) {
+      if (k < 1 || k > N) continue;
+      var im = secs[k - 1].querySelectorAll('img[data-src]');
+      for (var i = 0; i < im.length; i++) { im[i].onerror = retryImg; im[i].src = im[i].getAttribute('data-src'); im[i].removeAttribute('data-src'); }
+    }
+  }
+  function go(n, silent) {
+    n = Math.max(1, Math.min(N, n)); load(n);
+    var prev = cur, next = secs[n - 1], old = secs[prev - 1];
+    if (G && !silent && prev !== n) {
+      gsap.killTweensOf([old, next]);
+      for (var i = 0; i < N; i++) if (i !== n - 1 && i !== prev - 1) { gsap.killTweensOf(secs[i]); secs[i].className = ''; gsap.set(secs[i], { clearProps: 'opacity,visibility' }); }
+      next.className = 'on';
+      var dir = n > prev ? 1 : -1, ox = gsap.getProperty(old, 'x') || 0;
+      gsap.fromTo(next, { autoAlpha: 0, x: 70 * dir }, { autoAlpha: 1, x: 0, duration: 0.5, ease: 'power3.out', clearProps: 'opacity,visibility,transform' });
+      gsap.fromTo(old, { autoAlpha: 1, x: ox }, { autoAlpha: 0, x: ox - 50 * dir, duration: 0.32, ease: 'power1.in', onComplete: function () { if (old !== secs[cur - 1]) old.className = ''; gsap.set(old, { clearProps: 'opacity,visibility,transform' }); } });
+      setTimeout(function () { if (old !== secs[cur - 1]) { gsap.killTweensOf(old); old.className = ''; gsap.set(old, { clearProps: 'opacity,visibility,transform' }); } if (next === secs[cur - 1]) gsap.set(next, { clearProps: 'opacity,visibility,transform' }); }, 600);
+      var hero = next.querySelector('.shade') && next.querySelector('img.photo');
+      if (hero) gsap.fromTo(hero, { scale: 1.04 }, { scale: 1, duration: 1.6, ease: 'power2.out', clearProps: 'transform' });
+    } else {
+      for (var i = 0; i < N; i++) secs[i].className = (i === n - 1) ? 'on' : '';
+    }
+    cur = n; prevB.disabled = (n === 1); nextB.disabled = (n === N); bar.style.width = (n / N * 100) + '%'; pg.textContent = pad(n) + ' / ' + N;
+    if (!silent && history.replaceState) history.replaceState(null, '', '#' + n);
+  }
+  function fromHash() { var m = /^#(\d+)$/.exec(location.hash); return m ? parseInt(m[1], 10) : 1; }
+  function isFs() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function fsOn() { var el = document.documentElement, p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (p && p['catch']) p['catch'](function () {}); }
+  function fsOff() { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+  function fsLabel() { setCls('fs', !!isFs()); }
+  function retryImg() { if (this.getAttribute('data-retry')) return; this.setAttribute('data-retry', '1'); var u = this.getAttribute('src').split('?')[0]; var me = this; setTimeout(function () { me.src = u + '?r=' + Date.now(); }, 800); }
+  function setCls(c, on) { var b = document.body, k = (' ' + b.className + ' ').replace(' ' + c + ' ', ' ').replace(/^ +| +$/g, ''); b.className = on ? (k ? k + ' ' + c : c) : k; }
+  function openLb(img) {
+    var all = secs[cur - 1].querySelectorAll('[data-zoom]'); lbSet = Array.prototype.slice.call(all); lbIdx = lbSet.indexOf(img); showLb();
+    lb.className = 'ui';
+    if (G) gsap.fromTo(lb, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.22, ease: 'power2.out', clearProps: 'opacity,visibility' });
+  }
+  function showLb() {
+    var im = lbSet[lbIdx]; lbImg.src = im.getAttribute('data-full');
+    if (G) gsap.fromTo(lbImg, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power2.out', clearProps: 'opacity,visibility' });
+    lbCap.textContent = pad(lbIdx + 1) + ' / ' + pad(lbSet.length);
+    lbDesc.textContent = im.getAttribute('data-desc') || '';
+  }
+  function stepLb(d) { lbIdx = (lbIdx + d + lbSet.length) % lbSet.length; showLb(); }
+  function closeLb() { if (G) { gsap.to(lb, { autoAlpha: 0, duration: 0.18, ease: 'power1.out', onComplete: function () { lb.className = 'ui off'; gsap.set(lb, { clearProps: 'opacity,visibility' }); } }); } else lb.className = 'ui off'; }
+  function lbOpen() { return lb.className.indexOf('off') < 0; }
+
+  document.getElementById('prev').onclick = function () { go(cur - 1); };
+  document.getElementById('next').onclick = function () { go(cur + 1); };
+  var autoFs = canFs;
+  fsBtn.onclick = function () { autoFs = false; if (isFs()) fsOff(); else fsOn(); };
+  function firstFs(e) { if (!autoFs) return; autoFs = false; if (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'F11' || e.key === 'F5' || e.ctrlKey || e.metaKey || e.altKey)) { autoFs = true; return; } if (!isFs()) { try { fsOn(); } catch (x) {} } }
+  ['click', 'keydown', 'touchend'].forEach(function (ev) { document.addEventListener(ev, firstFs); });
+  if (!canFs) fsBtn.style.display = 'none';
+  document.addEventListener('fullscreenchange', fsLabel); document.addEventListener('webkitfullscreenchange', fsLabel);
+  document.getElementById('lbp').onclick = function (e) { e.stopPropagation(); stepLb(-1); };
+  document.getElementById('lbn').onclick = function (e) { e.stopPropagation(); stepLb(1); };
+  document.getElementById('lbx').onclick = closeLb; lb.onclick = function (e) { if (e.target === lb || e.target === lbImg) closeLb(); };
+  stage.addEventListener('click', function (e) { if (e.target.getAttribute && e.target.getAttribute('data-zoom')) openLb(e.target); });
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (lbOpen()) { if (k === 'Escape') closeLb(); else if (k === 'ArrowLeft') stepLb(-1); else if (k === 'ArrowRight') stepLb(1); return; }
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'ArrowDown') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(1); else if (k === 'End') go(N);
+  });
+  var wheelAt = 0;
+  window.addEventListener('wheel', function (e) {
+    if (lbOpen()) return; var now = Date.now(); if (now - wheelAt < 520) return;
+    var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (Math.abs(d) < 12) return;
+    wheelAt = now; go(cur + (d > 0 ? 1 : -1));
+  }, { passive: true });
+  var tx = 0, ty = 0;
+  var drag = false;
+  function sc() { return Math.min(window.innerWidth / 1920, window.innerHeight / 1080); }
+  document.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; drag = G && !lbOpen() && e.touches.length === 1; if (drag) gsap.killTweensOf(secs[cur - 1]); }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!drag) return; var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) < Math.abs(dy)) return; var edge = (dx > 0 && cur === 1) || (dx < 0 && cur === N);
+    gsap.set(secs[cur - 1], { x: dx / sc() * (edge ? 0.12 : 0.35) });
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty, was = drag; drag = false;
+    var edge = (dx > 0 && cur === 1) || (dx < 0 && cur === N);
+    if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.2 || (edge && !lbOpen())) { if (was) gsap.to(secs[cur - 1], { x: 0, duration: 0.45, ease: 'power3.out', clearProps: 'transform' }); return; }
+    if (lbOpen()) stepLb(dx < 0 ? 1 : -1); else go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  var idleT = 0;
+  function wake() { setCls('idle', false); clearTimeout(idleT); idleT = setTimeout(function () { setCls('idle', true); setCls('hint', false); }, 3200); }
+  ['mousemove', 'touchstart', 'keydown', 'click'].forEach(function (ev) { document.addEventListener(ev, wake, { passive: true }); }); wake();
+  window.addEventListener('resize', fit); window.addEventListener('orientationchange', fit);
+  window.addEventListener('hashchange', function () { go(fromHash(), true); });
+  setCls('hint', true);
+  fit(); go(fromHash(), true);
+  setTimeout(function () { stage.className = G ? 'gs' : ''; }, 400);
+})();
+</script>
+</body>
+</html>
