@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>AQ 27SS LOOKBOOK FEEDBACK</title>
+<style>
+@font-face{font-family:'BarlowC';src:url('barlowc-600.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'PretendardP';src:url('pretendard-300.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'PretendardP';src:url('pretendard-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PretendardP';src:url('pretendard-700.woff2') format('woff2');font-weight:700;font-display:swap}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;-webkit-text-size-adjust:100%}
+#view{position:fixed;inset:0;overflow:hidden;touch-action:pan-y}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform-origin:50% 50%}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#000;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
+#stage section.on{opacity:1;visibility:visible;transition:opacity .28s ease}
+#stage.boot section,#stage.gs section,#stage.gs section.on{transition:none}
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+.ph{position:absolute;object-fit:cover;display:block}
+.hs{position:absolute;cursor:zoom-in;transition:background .2s ease}
+.hs:hover{background:rgba(255,255,255,.08)}
+svg{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
+svg text{pointer-events:auto}
+.din{font-family:'DIN Condensed','BarlowC',sans-serif;font-weight:700}
+.kr{font-family:'Apple SD Gothic Neo','PretendardP',sans-serif;font-weight:400}
+.hv{font-family:'Helvetica Neue',Helvetica,Arial,'PretendardP',sans-serif;font-weight:400}
+.hg{font-family:'Helvetica Neue','PretendardP',sans-serif;font-weight:300}
+.b{font-weight:700}
+.ui{font-family:'PretendardP',Arial,sans-serif;font-size:13px;line-height:20px;font-weight:400;color:#fff}
+.nav{position:fixed;top:0;bottom:0;width:9vw;min-width:56px;border:0;padding:0;background:transparent;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center}
+.nav svg{position:static;width:44px;height:44px;padding:8px;box-sizing:border-box;border-radius:22px;background:rgba(0,0,0,.55);stroke:#fff;pointer-events:none}
+.nav:hover svg{background:#fff;stroke:#000}
+.nav[disabled]{visibility:hidden}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+body.hint #next svg{animation:nudge 1s ease-in-out 3}
+#prev{left:0}#next{right:0}
+#bar{position:fixed;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.12);z-index:5}
+#bar i{display:block;height:2px;width:0;background:#fff;transition:width .28s ease}
+#hud{position:fixed;right:12px;bottom:10px;z-index:6;display:flex;gap:12px;align-items:center}
+#pg{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.75)}
+#hud button{width:44px;height:44px;padding:12px;box-sizing:border-box;border:0;border-radius:22px;background:rgba(0,0,0,.55);cursor:pointer}
+#hud button svg{position:static;width:20px;height:20px;stroke:#fff;display:block;pointer-events:none}
+#hud button:hover{background:#fff}#hud button:hover svg{stroke:#000}
+#fs .in{display:none}body.fs #fs .in{display:block}body.fs #fs .out{display:none}
+#hud,.nav{transition:opacity .3s ease}
+body.idle #hud,body.idle .nav{opacity:0;pointer-events:none}
+#lb.off,#rot.off{display:none}
+#rot{position:fixed;left:50%;top:14px;margin-left:-22px;width:44px;height:44px;padding:10px;box-sizing:border-box;border-radius:22px;z-index:15;background:#fff}
+#rot svg{position:static;width:24px;height:24px;stroke:#000;display:block;animation:turn 1.6s ease-in-out infinite}
+@keyframes turn{0%,30%{transform:rotate(0)}70%,100%{transform:rotate(-90deg)}}
+#lb{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.95);color:#fff}
+#lb img{position:absolute;left:50%;top:50%;max-width:92vw;max-height:82vh;transform:translate(-50%,-52%);cursor:zoom-out}
+#lb .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center}
+#lb .cap span{display:block}#lbc{color:rgba(255,255,255,.7)}
+#lb button{position:absolute;background:transparent;border:0;width:60px;height:60px;padding:14px;box-sizing:border-box;cursor:pointer}
+#lb button svg{position:static;width:32px;height:32px;stroke:#fff;display:block;pointer-events:none}
+#lbp{left:4px;top:50%;margin-top:-30px}#lbn{right:4px;top:50%;margin-top:-30px}#lbx{right:6px;top:6px}
+::selection{background:#fff;color:#000}
+button:focus{outline:none}
+.nav:focus-visible svg,#hud button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#stage section,#stage section.on,#bar i,#hud,.nav,.hs{transition:none!important}body.hint #next svg,#rot svg{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="view"><div id="stage" class="boot">
+<section id="s1">
+<img class="bg" data-src="../proposal/p01.jpg" alt="">
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve" x="960" y="893.2" class="hg" font-size="35.0" fill="#ffffff" text-anchor="middle">CREATIVE FEEDBACK</text><text xml:space="preserve"><tspan class="hg" x="866.7" y="848.0" font-size="22.0" fill="#ffffff" textLength="186.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER</tspan></text></svg></section>
+<section id="s2">
+<img class="bg" data-src="tpl.jpg" alt="">
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve" x="36.5" y="77" class="din" font-size="30" fill="#ffffff">27 SPRING &amp; SUMMER / FEEDBACK</text><text xml:space="preserve" x="43.4" y="206.9" class="din" font-size="120" fill="#ffffff">FEEDBACK</text><line x1="43" y1="330" x2="1877" y2="330" stroke="#4a4a4a" stroke-width="1"/><text xml:space="preserve" x="43" y="410" class="din" font-size="30" fill="#8c8c8c">01</text><text xml:space="preserve" x="140" y="412" class="din" font-size="44" fill="#ffffff">CONCEPT</text><text xml:space="preserve" x="560" y="410" class="kr" font-size="34" fill="#ffffff">A안 · E안 믹스</text><line x1="43" y1="460" x2="1877" y2="460" stroke="#4a4a4a" stroke-width="1"/><text xml:space="preserve" x="43" y="540" class="din" font-size="30" fill="#8c8c8c">02</text><text xml:space="preserve" x="140" y="542" class="din" font-size="44" fill="#ffffff">REFERENCE</text><text xml:space="preserve" x="560" y="540" class="kr" font-size="34" fill="#ffffff">본사 제안 레퍼런스 반영 · SCYE 25SS</text><line x1="43" y1="590" x2="1877" y2="590" stroke="#4a4a4a" stroke-width="1"/><text xml:space="preserve" x="43" y="670" class="din" font-size="30" fill="#8c8c8c">03</text><text xml:space="preserve" x="140" y="672" class="din" font-size="44" fill="#ffffff">LIGHT</text><text xml:space="preserve" x="560" y="670" class="kr" font-size="34" fill="#ffffff">자연광 그림자 연출 반복 사용 최소화</text><line x1="43" y1="720" x2="1877" y2="720" stroke="#4a4a4a" stroke-width="1"/><text xml:space="preserve" x="43" y="800" class="din" font-size="30" fill="#8c8c8c">04</text><text xml:space="preserve" x="140" y="802" class="din" font-size="44" fill="#ffffff">STUDIO</text><text xml:space="preserve" x="560" y="800" class="kr" font-size="34" fill="#ffffff">경기도 김포 스튜디오</text><line x1="43" y1="850" x2="1877" y2="850" stroke="#4a4a4a" stroke-width="1"/><text xml:space="preserve" x="43" y="930" class="din" font-size="30" fill="#8c8c8c">05</text><text xml:space="preserve" x="140" y="932" class="din" font-size="44" fill="#ffffff">FILM</text><text xml:space="preserve" x="560" y="930" class="kr" font-size="34" fill="#ffffff">영상 제외 가능 · 세부 내용은 대면 미팅 시 설명</text><line x1="43" y1="980" x2="1877" y2="980" stroke="#4a4a4a" stroke-width="1"/></svg></section>
+<section id="s3">
+<img class="bg" data-src="../proposal/p03.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z03_02.jpg" style="left:0.0px;top:117.5px;width:1016.7px;height:583.7px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z03_03.jpg" style="left:766.4px;top:117.5px;width:1038.4px;height:583.7px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z03_04.jpg" style="left:116.3px;top:491.1px;width:1038.4px;height:583.8px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z03_05.jpg" style="left:904.4px;top:491.1px;width:1015.6px;height:583.8px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">A</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  A안 · E안 믹스</tspan></text></svg></section>
+<section id="s4">
+<img class="bg" data-src="../proposal/p04.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z04_02.jpg" style="left:151.5px;top:118.2px;width:1618.1px;height:909.6px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">A</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  A안 · E안 믹스</tspan></text></svg></section>
+<section id="s5">
+<img class="bg" data-src="../proposal/p05.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z05_02.jpg" style="left:151.5px;top:118.2px;width:1618.1px;height:909.6px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">A</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  A안 · E안 믹스</tspan></text></svg></section>
+<section id="s6">
+<img class="bg" data-src="../proposal/p06.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z06_02.jpg" style="left:151.5px;top:118.2px;width:1618.1px;height:909.6px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">A</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  A안 · E안 믹스</tspan></text><line x1="396" y1="851" x2="436" y2="851" stroke="#ffffff" stroke-width="2"/><text xml:space="preserve" x="396" y="885" class="kr b" font-size="24" fill="#ffffff">자연광 그림자 · 반복 사용 최소화</text></svg></section>
+<section id="s7">
+<img class="bg" data-src="../proposal/p07.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z07_02.jpg" style="left:151.5px;top:118.2px;width:1618.1px;height:909.6px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="48.8" lengthAdjust="spacingAndGlyphs">A</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  A안 · E안 믹스</tspan></text><line x1="740" y1="851" x2="780" y2="851" stroke="#ffffff" stroke-width="2"/><text xml:space="preserve" x="740" y="885" class="kr b" font-size="24" fill="#ffffff">자연광 그림자 · 반복 사용 최소화</text></svg></section>
+<section id="s8">
+<img class="bg" data-src="../proposal/p29.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z29_01.jpg" style="left:963.3px;top:0.0px;width:956.7px;height:1080.0px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z29_02.jpg" style="left:0.0px;top:0.0px;width:968.5px;height:1080.0px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="641.1" y="563.2" font-size="109.0" fill="#ffffff" textLength="637.8" lengthAdjust="spacingAndGlyphs">QUEIT LUXURY LIFE</tspan></text><text xml:space="preserve"><tspan class="kr" x="740.4" y="617.9" font-size="30.0" fill="#ffffff" textLength="51.9" lengthAdjust="spacingAndGlyphs">여행</tspan><tspan class="hv" x="792.3" y="617.9" font-size="30.0" fill="#ffffff" textLength="16.7" lengthAdjust="spacingAndGlyphs">, </tspan><tspan class="kr" x="808.9" y="617.9" font-size="30.0" fill="#ffffff" textLength="77.8" lengthAdjust="spacingAndGlyphs">온전히</tspan><tspan class="hv" x="886.8" y="617.9" font-size="30.0"> </tspan><tspan class="kr" x="895.1" y="617.9" font-size="30.0" fill="#ffffff" textLength="77.8" lengthAdjust="spacingAndGlyphs">나만을</tspan><tspan class="hv" x="973.0" y="617.9" font-size="30.0"> </tspan><tspan class="kr" x="981.3" y="617.9" font-size="30.0" fill="#ffffff" textLength="51.9" lengthAdjust="spacingAndGlyphs">위한</tspan><tspan class="hv" x="1033.2" y="617.9" font-size="30.0"> </tspan><tspan class="kr" x="1041.6" y="617.9" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">조용한</tspan><tspan class="hv" x="1119.4" y="617.9" font-size="30.0"> </tspan><tspan class="kr" x="1127.7" y="617.9" font-size="30.0" fill="#ffffff" textLength="51.9" lengthAdjust="spacingAndGlyphs">휴식</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  A안 · E안 믹스</tspan></text></svg></section>
+<section id="s9">
+<img class="bg" data-src="../proposal/p30.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z30_02.jpg" style="left:0.0px;top:219.1px;width:771.9px;height:444.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z30_03.jpg" style="left:563.8px;top:219.1px;width:790.8px;height:444.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z30_04.jpg" style="left:856.5px;top:576.3px;width:790.9px;height:444.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z30_05.jpg" style="left:271.0px;top:576.3px;width:790.9px;height:444.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z30_06.jpg" style="left:1149.2px;top:219.1px;width:770.8px;height:444.6px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">E</tspan></text><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  A안 · E안 믹스</tspan></text></svg></section>
+<section id="s10">
+<img class="bg" data-src="../proposal/p31.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z31_02.jpg" style="left:184.4px;top:132.8px;width:1551.2px;height:872.1px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">E</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  A안 · E안 믹스</tspan></text></svg></section>
+<section id="s11">
+<img class="bg" data-src="../proposal/p32.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z32_02.jpg" style="left:184.4px;top:132.8px;width:1551.2px;height:872.1px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">E</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  A안 · E안 믹스</tspan></text><line x1="432" y1="896" x2="472" y2="896" stroke="#ffffff" stroke-width="2"/><text xml:space="preserve" x="432" y="930" class="kr b" font-size="24" fill="#ffffff">자연광 그림자 · 반복 사용 최소화</text></svg></section>
+<section id="s12">
+<img class="bg" data-src="../proposal/p33.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z33_02.jpg" style="left:184.4px;top:132.5px;width:1552.3px;height:872.7px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">E</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  A안 · E안 믹스</tspan></text><line x1="964" y1="896" x2="1004" y2="896" stroke="#ffffff" stroke-width="2"/><text xml:space="preserve" x="964" y="930" class="kr b" font-size="24" fill="#ffffff">자연광 그림자 · 반복 사용 최소화</text></svg></section>
+<section id="s13">
+<img class="bg" data-src="../proposal/p34.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z34_02.jpg" style="left:184.4px;top:132.8px;width:1551.2px;height:872.1px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">E</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  A안 · E안 믹스</tspan></text></svg></section>
+<section id="s14">
+<img class="bg" data-src="../proposal/p35.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z35_02.jpg" style="left:184.4px;top:132.8px;width:1551.2px;height:872.1px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="36.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="323.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / LOOKBOOK</tspan></text><text xml:space="preserve"><tspan class="din" x="43.4" y="206.9" font-size="120.0" fill="#ffffff" textLength="44.4" lengthAdjust="spacingAndGlyphs">E</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  A안 · E안 믹스</tspan></text></svg></section>
+<section id="s15">
+<img class="bg" data-src="tpl.jpg" alt="">
+<img class="ph" data-src="v7_scr47.jpg" alt="SCYE 25SS" style="left:150.0px;top:150.0px;width:739.8px;height:779.4px">
+<img class="ph" data-src="v7_scr14.jpg" alt="SCYE 25SS" style="left:904.2px;top:150.0px;width:362.7px;height:382.5px">
+<img class="ph" data-src="v7_scr03.jpg" alt="SCYE 25SS" style="left:904.2px;top:546.9px;width:362.7px;height:382.5px">
+<img class="ph" data-src="v7_scr20.jpg" alt="SCYE 25SS" style="left:1281.3px;top:150.0px;width:237.6px;height:250.2px">
+<img class="ph" data-src="v7_scr22.jpg" alt="SCYE 25SS" style="left:1281.3px;top:414.6px;width:237.6px;height:250.2px">
+<img class="ph" data-src="v7_scr41.jpg" alt="SCYE 25SS" style="left:1281.3px;top:679.2px;width:237.6px;height:250.2px">
+<img class="ph" data-src="v7_scr23.jpg" alt="SCYE 25SS" style="left:1533.3px;top:150.0px;width:236.7px;height:250.2px">
+<img class="ph" data-src="v7_scr10.jpg" alt="SCYE 25SS" style="left:1533.3px;top:414.6px;width:236.7px;height:250.2px">
+<img class="ph" data-src="v7_scr27.jpg" alt="SCYE 25SS" style="left:1533.3px;top:679.2px;width:236.7px;height:250.2px">
+<div class="hs" data-zoom="1" data-full="o_v7_scr47.jpg" style="left:150.0px;top:150.0px;width:739.8px;height:779.4px"></div>
+<div class="hs" data-zoom="1" data-full="o_v7_scr14.jpg" style="left:904.2px;top:150.0px;width:362.7px;height:382.5px"></div>
+<div class="hs" data-zoom="1" data-full="o_v7_scr03.jpg" style="left:904.2px;top:546.9px;width:362.7px;height:382.5px"></div>
+<div class="hs" data-zoom="1" data-full="o_v7_scr20.jpg" style="left:1281.3px;top:150.0px;width:237.6px;height:250.2px"></div>
+<div class="hs" data-zoom="1" data-full="o_v7_scr22.jpg" style="left:1281.3px;top:414.6px;width:237.6px;height:250.2px"></div>
+<div class="hs" data-zoom="1" data-full="o_v7_scr41.jpg" style="left:1281.3px;top:679.2px;width:237.6px;height:250.2px"></div>
+<div class="hs" data-zoom="1" data-full="o_v7_scr23.jpg" style="left:1533.3px;top:150.0px;width:236.7px;height:250.2px"></div>
+<div class="hs" data-zoom="1" data-full="o_v7_scr10.jpg" style="left:1533.3px;top:414.6px;width:236.7px;height:250.2px"></div>
+<div class="hs" data-zoom="1" data-full="o_v7_scr27.jpg" style="left:1533.3px;top:679.2px;width:236.7px;height:250.2px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve" x="36.5" y="77" class="din" font-size="30" fill="#ffffff">27 SPRING &amp; SUMMER / REFERENCE</text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  본사 제안 레퍼런스 반영</tspan></text><text xml:space="preserve" x="150.0" y="981.4" class="din" font-size="30" fill="#ffffff">SCYE · 25SS</text><text xml:space="preserve" x="300.0" y="981.4" class="kr" font-size="26" fill="#bdbdbd">화이트 스튜디오 · 창가 자연광 · 메탈 오브제</text></svg></section>
+<section id="s16">
+<img class="bg" data-src="../proposal/p51.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z51_02.jpg" style="left:966.3px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z51_03.jpg" style="left:35.2px;top:549.1px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z51_04.jpg" style="left:1587.6px;top:549.1px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z51_05.jpg" style="left:655.9px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z51_06.jpg" style="left:1587.1px;top:159.3px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z51_07.jpg" style="left:1277.2px;top:549.1px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z51_08.jpg" style="left:345.5px;top:549.1px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z51_09.jpg" style="left:345.5px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z51_10.jpg" style="left:1277.2px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z51_11.jpg" style="left:35.2px;top:159.3px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z51_12.jpg" style="left:966.3px;top:549.1px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z51_13.jpg" style="left:655.9px;top:549.1px;width:297.3px;height:371.6px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="53.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="289.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / STUDIO</tspan></text><text xml:space="preserve"><tspan class="kr b" x="398.6" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">경기도</tspan><tspan class="hv b" x="476.4" y="79.8" font-size="30.0"> </tspan><tspan class="kr b" x="484.8" y="79.8" font-size="30.0" fill="#ffffff" textLength="51.9" lengthAdjust="spacingAndGlyphs">김포</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  촬영 스튜디오 확정</tspan></text></svg></section>
+<section id="s17">
+<img class="bg" data-src="../proposal/p52.jpg" alt="">
+<div class="hs" data-zoom="1" data-full="../proposal/z52_02.jpg" style="left:966.3px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z52_03.jpg" style="left:35.2px;top:549.1px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z52_04.jpg" style="left:655.9px;top:549.1px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z52_05.jpg" style="left:655.9px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z52_06.jpg" style="left:1587.1px;top:159.3px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z52_07.jpg" style="left:966.3px;top:549.1px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z52_08.jpg" style="left:345.5px;top:159.3px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z52_09.jpg" style="left:1276.7px;top:549.1px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z52_10.jpg" style="left:35.2px;top:159.3px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z52_11.jpg" style="left:345.5px;top:549.1px;width:297.3px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z52_12.jpg" style="left:1276.7px;top:159.3px;width:297.2px;height:371.6px"></div>
+<div class="hs" data-zoom="1" data-full="../proposal/z52_13.jpg" style="left:1587.1px;top:549.1px;width:297.2px;height:371.6px"></div>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="53.5" y="77.0" font-size="30.0" fill="#ffffff" textLength="289.5" lengthAdjust="spacingAndGlyphs">27 SPRING &amp; SUMMER / STUDIO</tspan></text><text xml:space="preserve"><tspan class="kr b" x="398.6" y="79.8" font-size="30.0" fill="#ffffff" textLength="77.9" lengthAdjust="spacingAndGlyphs">경기도</tspan><tspan class="hv b" x="476.4" y="79.8" font-size="30.0"> </tspan><tspan class="kr b" x="484.8" y="79.8" font-size="30.0" fill="#ffffff" textLength="51.9" lengthAdjust="spacingAndGlyphs">김포</tspan></text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  촬영 스튜디오 확정</tspan></text></svg></section>
+<section id="s18">
+<img class="bg" data-src="../proposal/p53.jpg" alt="">
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve"><tspan class="din" x="880.3" y="561.2" font-size="100.0" fill="#ffffff" textLength="159.4" lengthAdjust="spacingAndGlyphs">E.O.D</tspan></text></svg></section>
+</div></div>
+<button class="nav" id="prev" aria-label="previous"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="nav" id="next" aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<div id="bar"><i></i></div>
+<div id="hud" class="ui"><span id="pg"></span><button id="fs" type="button" aria-label="fullscreen"><svg class="out" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="in" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button></div>
+<div id="rot" class="off" aria-label="rotate"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></div>
+<div id="lb" class="ui off"><img alt=""><div class="cap"><span id="lbc"></span><span id="lbd"></span></div><button id="lbp" type="button" aria-label="previous"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="lbn" type="button" aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button id="lbx" type="button" aria-label="close"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script>
+(function () {
+  var G = !!(window.gsap && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches));
+  var N = 18, cur = 1, stage = document.getElementById('stage'), secs = stage.querySelectorAll('section');
+  var bar = document.querySelector('#bar i'), prevB = document.getElementById('prev'), nextB = document.getElementById('next');
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = document.getElementById('lbc'), lbDesc = document.getElementById('lbd'), lbSet = [], lbIdx = 0;
+  var pg = document.getElementById('pg'), fsBtn = document.getElementById('fs'), rot = document.getElementById('rot');
+  var canFs = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'scale(' + s + ')';
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    rot.className = (coarse && window.innerHeight > window.innerWidth ? '' : 'off');
+  }
+  function load(n) {
+    for (var k = n - 2; k <= n + 2; k++) {
+      if (k < 1 || k > N) continue;
+      var im = secs[k - 1].querySelectorAll('img[data-src]');
+      for (var i = 0; i < im.length; i++) { im[i].onerror = retryImg; im[i].src = im[i].getAttribute('data-src'); im[i].removeAttribute('data-src'); }
+    }
+  }
+  function go(n, silent) {
+    n = Math.max(1, Math.min(N, n)); load(n);
+    var prev = cur, next = secs[n - 1], old = secs[prev - 1];
+    if (G && !silent && prev !== n) {
+      gsap.killTweensOf([old, next]);
+      for (var i = 0; i < N; i++) if (i !== n - 1 && i !== prev - 1) { gsap.killTweensOf(secs[i]); secs[i].className = ''; gsap.set(secs[i], { clearProps: 'opacity,visibility' }); }
+      next.className = 'on';
+      var dir = n > prev ? 1 : -1, ox = gsap.getProperty(old, 'x') || 0;
+      gsap.fromTo(next, { autoAlpha: 0, x: 70 * dir }, { autoAlpha: 1, x: 0, duration: 0.5, ease: 'power3.out', clearProps: 'opacity,visibility,transform' });
+      gsap.fromTo(old, { autoAlpha: 1, x: ox }, { autoAlpha: 0, x: ox - 50 * dir, duration: 0.32, ease: 'power1.in', onComplete: function () { if (old !== secs[cur - 1]) old.className = ''; gsap.set(old, { clearProps: 'opacity,visibility,transform' }); } });
+      setTimeout(function () { if (old !== secs[cur - 1]) { gsap.killTweensOf(old); old.className = ''; gsap.set(old, { clearProps: 'opacity,visibility,transform' }); } if (next === secs[cur - 1]) gsap.set(next, { clearProps: 'opacity,visibility,transform' }); }, 600);
+      var hero = next.querySelector('.shade') && next.querySelector('img.photo');
+      if (hero) gsap.fromTo(hero, { scale: 1.04 }, { scale: 1, duration: 1.6, ease: 'power2.out', clearProps: 'transform' });
+    } else {
+      for (var i = 0; i < N; i++) secs[i].className = (i === n - 1) ? 'on' : '';
+    }
+    cur = n; prevB.disabled = (n === 1); nextB.disabled = (n === N); bar.style.width = (n / N * 100) + '%'; pg.textContent = pad(n) + ' / ' + N;
+    if (!silent && history.replaceState) history.replaceState(null, '', '#' + n);
+  }
+  function fromHash() { var m = /^#(\d+)$/.exec(location.hash); return m ? parseInt(m[1], 10) : 1; }
+  function isFs() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function fsOn() { var el = document.documentElement, p = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (p && p['catch']) p['catch'](function () {}); }
+  function fsOff() { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+  function fsLabel() { setCls('fs', !!isFs()); }
+  function retryImg() { if (this.getAttribute('data-retry')) return; this.setAttribute('data-retry', '1'); var u = this.getAttribute('src').split('?')[0]; var me = this; setTimeout(function () { me.src = u + '?r=' + Date.now(); }, 800); }
+  function setCls(c, on) { var b = document.body, k = (' ' + b.className + ' ').replace(' ' + c + ' ', ' ').replace(/^ +| +$/g, ''); b.className = on ? (k ? k + ' ' + c : c) : k; }
+  function openLb(img) {
+    var all = secs[cur - 1].querySelectorAll('[data-zoom]'); lbSet = Array.prototype.slice.call(all); lbIdx = lbSet.indexOf(img); showLb();
+    lb.className = 'ui';
+    if (G) gsap.fromTo(lb, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.22, ease: 'power2.out', clearProps: 'opacity,visibility' });
+  }
+  function showLb() {
+    var im = lbSet[lbIdx]; lbImg.src = im.getAttribute('data-full');
+    if (G) gsap.fromTo(lbImg, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power2.out', clearProps: 'opacity,visibility' });
+    lbCap.textContent = pad(lbIdx + 1) + ' / ' + pad(lbSet.length);
+    lbDesc.textContent = im.getAttribute('data-desc') || '';
+  }
+  function stepLb(d) { lbIdx = (lbIdx + d + lbSet.length) % lbSet.length; showLb(); }
+  function closeLb() { if (G) { gsap.to(lb, { autoAlpha: 0, duration: 0.18, ease: 'power1.out', onComplete: function () { lb.className = 'ui off'; gsap.set(lb, { clearProps: 'opacity,visibility' }); } }); } else lb.className = 'ui off'; }
+  function lbOpen() { return lb.className.indexOf('off') < 0; }
+
+  document.getElementById('prev').onclick = function () { go(cur - 1); };
+  document.getElementById('next').onclick = function () { go(cur + 1); };
+  var autoFs = canFs;
+  fsBtn.onclick = function () { autoFs = false; if (isFs()) fsOff(); else fsOn(); };
+  function firstFs(e) { if (!autoFs) return; autoFs = false; if (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'F11' || e.key === 'F5' || e.ctrlKey || e.metaKey || e.altKey)) { autoFs = true; return; } if (!isFs()) { try { fsOn(); } catch (x) {} } }
+  ['click', 'keydown', 'touchend'].forEach(function (ev) { document.addEventListener(ev, firstFs); });
+  if (!canFs) fsBtn.style.display = 'none';
+  document.addEventListener('fullscreenchange', fsLabel); document.addEventListener('webkitfullscreenchange', fsLabel);
+  document.getElementById('lbp').onclick = function (e) { e.stopPropagation(); stepLb(-1); };
+  document.getElementById('lbn').onclick = function (e) { e.stopPropagation(); stepLb(1); };
+  document.getElementById('lbx').onclick = closeLb; lb.onclick = function (e) { if (e.target === lb || e.target === lbImg) closeLb(); };
+  stage.addEventListener('click', function (e) { if (e.target.getAttribute && e.target.getAttribute('data-zoom')) openLb(e.target); });
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (lbOpen()) { if (k === 'Escape') closeLb(); else if (k === 'ArrowLeft') stepLb(-1); else if (k === 'ArrowRight') stepLb(1); return; }
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'ArrowDown') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(1); else if (k === 'End') go(N);
+  });
+  var wheelAt = 0;
+  window.addEventListener('wheel', function (e) {
+    if (lbOpen()) return; var now = Date.now(); if (now - wheelAt < 520) return;
+    var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (Math.abs(d) < 12) return;
+    wheelAt = now; go(cur + (d > 0 ? 1 : -1));
+  }, { passive: true });
+  var tx = 0, ty = 0;
+  var drag = false;
+  function sc() { return Math.min(window.innerWidth / 1920, window.innerHeight / 1080); }
+  document.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; drag = G && !lbOpen() && e.touches.length === 1; if (drag) gsap.killTweensOf(secs[cur - 1]); }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!drag) return; var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) < Math.abs(dy)) return; var edge = (dx > 0 && cur === 1) || (dx < 0 && cur === N);
+    gsap.set(secs[cur - 1], { x: dx / sc() * (edge ? 0.12 : 0.35) });
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty, was = drag; drag = false;
+    var edge = (dx > 0 && cur === 1) || (dx < 0 && cur === N);
+    if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.2 || (edge && !lbOpen())) { if (was) gsap.to(secs[cur - 1], { x: 0, duration: 0.45, ease: 'power3.out', clearProps: 'transform' }); return; }
+    if (lbOpen()) stepLb(dx < 0 ? 1 : -1); else go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  var idleT = 0;
+  function wake() { setCls('idle', false); clearTimeout(idleT); idleT = setTimeout(function () { setCls('idle', true); setCls('hint', false); }, 3200); }
+  ['mousemove', 'touchstart', 'keydown', 'click'].forEach(function (ev) { document.addEventListener(ev, wake, { passive: true }); }); wake();
+  window.addEventListener('resize', fit); window.addEventListener('orientationchange', fit);
+  window.addEventListener('hashchange', function () { go(fromHash(), true); });
+  setCls('hint', true);
+  fit(); go(fromHash(), true);
+  setTimeout(function () { stage.className = G ? 'gs' : ''; }, 400);
+})();
+</script>
+</body>
+</html>
