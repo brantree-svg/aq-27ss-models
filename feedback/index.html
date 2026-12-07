@@ -17,7 +17,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#000;-webkit-text-size
 #stage section.on{opacity:1;visibility:visible;transition:opacity .28s ease}
 #stage.boot section,#stage.gs section,#stage.gs section.on{transition:none}
 .bg{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
-.ph{position:absolute;object-fit:cover;display:block}
 .hs{position:absolute;cursor:zoom-in;transition:background .2s ease}
 .hs:hover{background:rgba(255,255,255,.08)}
 svg{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
@@ -60,14 +59,65 @@ body.idle #hud,body.idle .nav{opacity:0;pointer-events:none}
 button:focus{outline:none}
 .nav:focus-visible svg,#hud button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#stage section,#stage section.on,#bar i,#hud,.nav,.hs{transition:none!important}body.hint #next svg,#rot svg{animation:none!important}}
+
+.ph{position:absolute;object-fit:cover;display:block}
+@font-face{font-family:PretendardP;src:url(pretendard-500.woff2) format('woff2');font-weight:500;font-display:swap}
+#stage section[data-hq]{background:#F2F0E9}
+[data-hq] p,[data-hq] h2{position:absolute;margin:0;white-space:nowrap;font-family:PretendardP,sans-serif;letter-spacing:0}
+[data-hq] .q2{font-size:21px;line-height:28px;font-weight:500;color:#111}
+[data-hq] .q3{font-size:13px;line-height:20px;font-weight:500;color:#7D7B74}
+[data-hq] .qi{font-size:17px;line-height:26px;font-weight:400;color:#111;white-space:normal}
+[data-hq] .b{font-weight:700}
+[data-hq] .q3.b{color:#111}
+[data-hq] .r{text-align:right}
+.rl{position:absolute;left:60px;width:1800px;height:1px;background:#CBC7BB}
 </style>
 </head>
 <body>
 <div id="view"><div id="stage" class="boot">
 <section id="s1"><svg viewBox="0 0 1920 1080"><text xml:space="preserve" x="960" y="560" class="kr b" font-size="64" fill="#ffffff" text-anchor="middle">사업부 피드백</text></svg></section>
-<section id="s2">
-<img class="bg" data-src="tpl.jpg" alt="">
-<svg viewBox="0 0 1920 1080"><text xml:space="preserve" x="36.5" y="77" class="din" font-size="30" fill="#ffffff">27 SPRING &amp; SUMMER / FEEDBACK</text><text xml:space="preserve" x="43.4" y="206.9" class="din" font-size="120" fill="#ffffff">FEEDBACK</text><line x1="43" y1="330" x2="1877" y2="330" stroke="#4a4a4a" stroke-width="1"/><text xml:space="preserve" x="43" y="410" class="din" font-size="30" fill="#8c8c8c">01</text><text xml:space="preserve" x="140" y="412" class="din" font-size="44" fill="#ffffff">CONCEPT</text><text xml:space="preserve" x="560" y="410" class="kr" font-size="34" fill="#ffffff">A안 · E안 믹스</text><line x1="43" y1="460" x2="1877" y2="460" stroke="#4a4a4a" stroke-width="1"/><text xml:space="preserve" x="43" y="540" class="din" font-size="30" fill="#8c8c8c">02</text><text xml:space="preserve" x="140" y="542" class="din" font-size="44" fill="#ffffff">REFERENCE</text><text xml:space="preserve" x="560" y="540" class="kr" font-size="34" fill="#ffffff">본사 제안 레퍼런스 반영 · SCYE 25SS</text><line x1="43" y1="590" x2="1877" y2="590" stroke="#4a4a4a" stroke-width="1"/><text xml:space="preserve" x="43" y="670" class="din" font-size="30" fill="#8c8c8c">03</text><text xml:space="preserve" x="140" y="672" class="din" font-size="44" fill="#ffffff">LIGHT</text><text xml:space="preserve" x="560" y="670" class="kr" font-size="34" fill="#ffffff">자연광 그림자 연출 반복 사용 최소화</text><line x1="43" y1="720" x2="1877" y2="720" stroke="#4a4a4a" stroke-width="1"/><text xml:space="preserve" x="43" y="800" class="din" font-size="30" fill="#8c8c8c">04</text><text xml:space="preserve" x="140" y="802" class="din" font-size="44" fill="#ffffff">STUDIO</text><text xml:space="preserve" x="560" y="800" class="kr" font-size="34" fill="#ffffff">경기도 김포 스튜디오</text><line x1="43" y1="850" x2="1877" y2="850" stroke="#4a4a4a" stroke-width="1"/><text xml:space="preserve" x="43" y="930" class="din" font-size="30" fill="#8c8c8c">05</text><text xml:space="preserve" x="140" y="932" class="din" font-size="44" fill="#ffffff">FILM</text><text xml:space="preserve" x="560" y="930" class="kr" font-size="34" fill="#ffffff">영상 제외 가능 · 세부 내용은 대면 미팅 시 설명</text><line x1="43" y1="980" x2="1877" y2="980" stroke="#4a4a4a" stroke-width="1"/></svg></section>
+<section id="s2" data-hq="1">
+<h2 class="q2" style="left:60px;top:36px;width:600px">Feedback</h2>
+<p class="q3 r" style="left:1060px;top:40px;width:800px">AQUASCUTUM 27SS LOOKBOOK · 사업부 피드백</p>
+<p class="q3 b" style="left:60px;top:108px;width:220px">PURPOSE</p><p class="q2" style="left:300px;top:104px;width:1500px">스튜디오 촬영컷을 룩북 원본이자 AI 로케이션 이미지의 소스로 함께 사용</p>
+<p class="q3 b" style="left:60px;top:154px;width:220px">FOCUS</p><p class="q2" style="left:300px;top:150px;width:1500px">스튜디오 룩북 · AI 룩북 톤앤무드 일관성 · Tailored Holiday (유러피안 럭셔리 휴가)</p>
+<p class="q3 b" style="left:60px;top:200px;width:220px">SHOOT</p><p class="q2" style="left:300px;top:196px;width:1500px">스튜디오 촬영 1/4(월)-1/6(수) 중 2일 · 여 모델 1명</p>
+<div class="rl" style="top:268px;background:#111"></div>
+<p class="q3 b" style="left:60px;top:278px;width:220px">항목</p>
+<p class="q3 b" style="left:300px;top:278px;width:660px">피드백</p>
+<p class="q3 b" style="left:1000px;top:278px;width:640px">의도</p>
+<p class="q3 b r" style="left:1660px;top:278px;width:200px">참고</p>
+<div class="rl" style="top:310px"></div>
+<p class="q2 b" style="left:60px;top:338px;width:220px">CONCEPT</p>
+<p class="q2" style="left:300px;top:338px;width:680px">A안 · E안 믹스</p>
+<p class="q3" style="left:300px;top:374px;width:680px">A안 크림 · 아이보리 톤 · 화이트 호리존 + E안 에디토리얼 포즈 · 흑백 컷 · 컬러 월</p>
+<p class="qi" style="left:1000px;top:340px;width:620px">A안의 차분한 톤으로 휴양지 무드를 유지하고, E안 연출로 화보의 패션성을 보완</p>
+<p class="q3 r" style="left:1660px;top:342px;width:200px">P. 03-14</p>
+<div class="rl" style="top:434px"></div>
+<p class="q2 b" style="left:60px;top:462px;width:220px">REFERENCE</p>
+<p class="q2" style="left:300px;top:462px;width:680px">본사 제안 레퍼런스 반영 · SCYE 25SS</p>
+<p class="q3" style="left:300px;top:498px;width:680px">화이트 스튜디오 · 창가 자연광 · 자연스러운 스탠딩과 근접 컷</p>
+<p class="qi" style="left:1000px;top:464px;width:620px">본사가 기대하는 스튜디오 톤 · 포즈 · 크롭의 기준 컷</p>
+<p class="q3 r" style="left:1660px;top:466px;width:200px">P. 15</p>
+<div class="rl" style="top:558px"></div>
+<p class="q2 b" style="left:60px;top:586px;width:220px">LIGHT</p>
+<p class="q2" style="left:300px;top:586px;width:680px">자연광 그림자 연출 반복 사용 최소화</p>
+<p class="q3" style="left:300px;top:622px;width:680px">창 그림자 · 직사광 줄무늬는 일부 컷에 한정, 기본은 자연광 톤 확산광</p>
+<p class="qi" style="left:1000px;top:588px;width:620px">스튜디오 컷이 AI 배경 합성 소스라, 강한 그림자가 반복되면 배경 광원과 어긋남</p>
+<p class="q3 r" style="left:1660px;top:590px;width:200px">P. 06 · 07 · 11 · 12</p>
+<div class="rl" style="top:682px"></div>
+<p class="q2 b" style="left:60px;top:710px;width:220px">STUDIO</p>
+<p class="q2" style="left:300px;top:710px;width:680px">경기도 김포 스튜디오</p>
+<p class="q3" style="left:300px;top:746px;width:680px">화이트 아치 · 글라스 블록 · 레드 브릭 아치 · 우드 플로어, 1F · 2F 구성</p>
+<p class="qi" style="left:1000px;top:712px;width:620px">화이트 배경 컷과 공간감 있는 컷을 한 장소에서 함께 진행</p>
+<p class="q3 r" style="left:1660px;top:714px;width:200px">P. 16-17</p>
+<div class="rl" style="top:806px"></div>
+<p class="q2 b" style="left:60px;top:834px;width:220px">FILM</p>
+<p class="q2" style="left:300px;top:834px;width:680px">영상 제외 가능</p>
+<p class="qi" style="left:1000px;top:836px;width:620px">세부 내용은 대면 미팅 시 설명</p>
+<div class="rl" style="top:930px"></div>
+<p class="q3" style="left:60px;top:1018px;width:600px">LOOKBOOK FEEDBACK</p>
+</section>
 <section id="s3">
 <img class="bg" data-src="../proposal/p03.jpg" alt="">
 <div class="hs" data-zoom="1" data-full="../proposal/z03_02.jpg" style="left:0.0px;top:117.5px;width:1016.7px;height:583.7px"></div>
@@ -144,7 +194,7 @@ button:focus{outline:none}
 <div class="hs" data-zoom="1" data-full="o_v7_scr23.jpg" style="left:1533.3px;top:150.0px;width:236.7px;height:250.2px"></div>
 <div class="hs" data-zoom="1" data-full="o_v7_scr10.jpg" style="left:1533.3px;top:414.6px;width:236.7px;height:250.2px"></div>
 <div class="hs" data-zoom="1" data-full="o_v7_scr27.jpg" style="left:1533.3px;top:679.2px;width:236.7px;height:250.2px"></div>
-<svg viewBox="0 0 1920 1080"><text xml:space="preserve" x="36.5" y="77" class="din" font-size="30" fill="#ffffff">27 SPRING &amp; SUMMER / REFERENCE</text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  본사 제안 레퍼런스 반영</tspan></text><text xml:space="preserve" x="150.0" y="981.4" class="din" font-size="30" fill="#ffffff">SCYE · 25SS</text><text xml:space="preserve" x="300.0" y="981.4" class="kr" font-size="26" fill="#bdbdbd">화이트 스튜디오 · 창가 자연광 · 메탈 오브제</text></svg></section>
+<svg viewBox="0 0 1920 1080"><text xml:space="preserve" x="36.5" y="77" class="din" font-size="30" fill="#ffffff">27 SPRING &amp; SUMMER / REFERENCE</text><text xml:space="preserve" x="960" y="77" text-anchor="middle"><tspan class="din" font-size="30" fill="#ffffff">FEEDBACK</tspan><tspan class="kr b" font-size="26" fill="#ffffff">  ·  본사 제안 레퍼런스 반영</tspan></text><text xml:space="preserve" x="150.0" y="981.4" class="din" font-size="30" fill="#ffffff">SCYE · 25SS</text><text xml:space="preserve" x="300.0" y="981.4" class="kr" font-size="26" fill="#bdbdbd">화이트 스튜디오 · 창가 자연광</text></svg></section>
 <section id="s16">
 <img class="bg" data-src="../proposal/p51.jpg" alt="">
 <div class="hs" data-zoom="1" data-full="../proposal/z51_02.jpg" style="left:966.3px;top:159.3px;width:297.3px;height:371.6px"></div>
