@@ -196,7 +196,7 @@ body[data-view=sched] .tools,body[data-view=list] .tools{display:none}
 <body>
 <header class="bar">
   <img class="logo" src="logo-wordmark.png" alt="Aquascutum London" width="114" height="30"><span class="t">27SS Models</span>
-  <nav class="tabs"><button class="tab" id="bC">피팅 일정 보기</button><button class="tab" id="bG">전체 모델<span class="lx"> 리스트</span><i id="cnt"></i></button><button class="tab" id="bA">추가 모델<span class="lx"> 리스트</span><i id="cnt2"></i></button><button class="tab" id="bL">취합</button></nav>
+  <nav class="tabs"><button class="tab" id="bA">추가 모델<span class="lx"> 리스트</span><i id="cnt2"></i></button><button class="tab" id="bC">피팅 일정 보기</button><button class="tab" id="bG">전체 모델<span class="lx"> 리스트</span><i id="cnt"></i></button><button class="tab" id="bL">취합</button></nav>
   <span class="sp"></span>
   <div class="tools"><button class="lk" id="bF">필터</button><button class="lk" id="bR">많이 선택된 순</button><button class="lk" id="bS">선택 0</button></div>
 </header>
@@ -398,7 +398,7 @@ $('lPrevM').onclick=()=>goM(-1);$('lNextM').onclick=()=>goM(1);$('lSel').onclick
 $('lTh').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.j)});
 document.addEventListener('keydown',e=>{if(!lbM)return;if(e.key==='Escape')closeLb();else if(e.key==='ArrowLeft'){e.preventDefault();go(lbI-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(lbI+1)}else if(e.key==='ArrowUp'){e.preventDefault();goM(-1)}else if(e.key==='ArrowDown'){e.preventDefault();goM(1)}});
 addEventListener('resize',()=>{if(lbM)lt.scrollTo({left:lbI*lt.clientWidth})});
-renderFlt();setView('sched');
+renderFlt();setView('add');
 }
 </script>
 </body>
