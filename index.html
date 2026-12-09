@@ -168,6 +168,21 @@ body[data-view=sched] .tools,body[data-view=list] .tools{display:none}
 @media(max-width:700px){.bar{flex-wrap:wrap;height:auto;padding:10px 14px 0;gap:0 12px}.bar .sp{display:none;flex-basis:auto}.tabs{flex-basis:100%;gap:22px;height:44px;margin-top:4px}.tab{font-size:15px}.tools{flex-basis:100%;gap:18px;border-top:1px solid var(--line)}.bar .lk{height:40px}}
 
 /* 가부킹 현황 */
+.pick{padding:28px 0 30px;border-bottom:1px solid var(--line)}
+.pick h2{display:flex;align-items:baseline;gap:12px;margin:0 0 20px;padding-bottom:12px;border-bottom:2px solid var(--ink);font-size:36px;line-height:1.1;font-weight:700}
+.pick h2 small{font-size:15px;font-weight:500;color:var(--mute)}
+.pks{display:flex;gap:40px;flex-wrap:wrap}
+.pk{display:flex;gap:20px;align-items:flex-end;padding:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.pki{display:block;width:240px;aspect-ratio:3/4;overflow:hidden;background:var(--tile)}
+.pki img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;transition:transform .3s ease}
+.pk:hover .pki img{transform:scale(1.03)}
+.pkt{display:flex;flex-direction:column;gap:6px;padding-bottom:4px}
+.pkt b{font-size:24px;line-height:1.2;font-weight:700}
+.pkt span{color:var(--mute);font-variant-numeric:tabular-nums}
+.pkt .pkf{color:var(--ink);font-weight:600}
+.pkt .cd em{font-style:normal;color:var(--ink);font-weight:500}
+.pkt .cd em.s2{color:light-dark(#c8102e,#ff6b6b);font-weight:600}
+@media (max-width:700px){.pick{padding:20px 0 22px}.pick h2{font-size:28px}.pks{gap:22px}.pk{flex-direction:column;align-items:flex-start;gap:10px;width:calc(50% - 11px)}.pki{width:100%}.pkt b{font-size:19px}}
 .hold{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;padding:20px 0 16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .hold strong{font-size:15px;font-weight:700}
 .hold span{color:var(--mute)}.hold span b{color:var(--ink);font-weight:700;margin-right:8px}.hold em{font-style:normal;color:var(--ink);font-weight:600}
@@ -314,7 +329,11 @@ function renderSched(){
  const cd=(d,v)=>v?`${d} <em class="${v==='2nd'?'s2':''}">${v}</em>`:'';
  const hc=(i,v)=>SCH.reduce((a,s)=>a+s.slots.reduce((b,x)=>b+x.m.filter(y=>y[i]===v).length,0),0);
  const hl=(d,i)=>`<span><b>${d}</b>1st <em>${hc(i,'1st')}</em> · <i class="s2">2nd <em>${hc(i,'2nd')}</em></i></span>`;
- $('sch').innerHTML=`<div class="hold"><strong>가부킹 현황</strong>${hl('1/4',1)}${hl('1/5',2)}</div><nav class="snav">${SCH.map(s=>`<button class="chip" data-go="${s.k}">${s.dot?`<span class="dot ${s.dot}"></span>`:''}${esc(s.h)}${s.w?' '+s.w:''}<i>${cn(s)}</i></button>`).join('')}</nav>`+
+ const PICK=['aleksandra-olta','olga'];
+ const where=id=>{for(const d of SCH)for(const x of d.slots){const y=x.m.find(q=>q[0]===id);if(y)return {d,x,y}}return null};
+ const pk=PICK.map(id=>{const m=M.find(q=>q.id===id);if(!m)return'';const w=where(id);
+  return `<button class="pk" data-id="${m.id}"><span class="pki"><img src="img/${esc(P[m.id][0][0])}" alt="${esc(m.name)}"></span><span class="pkt"><b>${esc(m.name)}</b><span>${esc(w?w.x.ag:m.ag)} · ${esc(m.h)}cm · ${esc(m.st)}</span>${w?`<span class="pkf">피팅 ${esc(w.d.h)}${w.d.w?' '+w.d.w:''} ${esc(w.x.t)}</span>`:''}${w&&w.y[1]?`<span class="cd">${cd('1/4',w.y[1])} · ${cd('1/5',w.y[2])}</span>`:''}</span></button>`}).join('');
+ $('sch').innerHTML=`<section class="pick"><h2><span class="dn">후보 압축</span><small>${PICK.length}명</small></h2><div class="pks">${pk}</div></section><div class="hold"><strong>가부킹 현황</strong>${hl('1/4',1)}${hl('1/5',2)}</div><nav class="snav">${SCH.map(s=>`<button class="chip" data-go="${s.k}">${s.dot?`<span class="dot ${s.dot}"></span>`:''}${esc(s.h)}${s.w?' '+s.w:''}<i>${cn(s)}</i></button>`).join('')}</nav>`+
  SCH.map(s=>`<div class="sday${s.k==='out'?' out':''}${s.dot?' nt':''}" id="sd-${s.k}"><h2>${s.dot?`<span class="dot ${s.dot}"></span>`:''}<span class="dn">${esc(s.h)}</span>${s.w?`<span class="wd">${s.w}요일</span>`:''}<small>${cn(s)}명</small></h2><div class="slots">`+
   s.slots.map(x=>`<div class="slot"><div class="when"><b>${esc(x.t)}</b><span>${esc(x.ag)}</span></div><div class="ppl">`+
    x.m.map(y=>{const m=M.find(q=>q.id===y[0]);if(!m)return'';const n=T[m.id].n;
@@ -328,7 +347,7 @@ function setView(v){schedOn=v==='sched';listOn=v==='list';document.body.dataset.
  if(listOn)pull();render();window.scrollTo(0,0)}
 $('bC').onclick=()=>setView('sched');$('bG').onclick=()=>setView('grid');
 $('sch').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const el=$('sd-'+g.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
- const b=e.target.closest('.pm');if(b)openLb(b.dataset.id,0)});
+ const b=e.target.closest('.pm,.pk');if(b)openLb(b.dataset.id,0)});
 /* 필터 */
 function renderFlt(){$('flt').innerHTML=ags.map(a=>`<button class="chip${fAg.has(a)?' on':''}" data-ag="${esc(a)}">${esc(a)}</button>`).join('')+`<button class="chip${fStay?' on':''}" data-stay="1">촬영일 1/4-1/6 체류 확인</button><span class="gap"></span>`+['전체',...DEPTS].map(d=>`<button class="chip${(d==='전체'?'':d)===basis?' on':''}" data-basis="${esc(d==='전체'?'':d)}">${esc(d==='전체'?'전체 집계':d)}</button>`).join('')+`<button class="clr" data-clr="1">초기화</button>`}
 $('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ag){fAg.has(b.dataset.ag)?fAg.delete(b.dataset.ag):fAg.add(b.dataset.ag)}else if(b.dataset.stay)fStay=!fStay;else if('basis' in b.dataset)basis=b.dataset.basis;else{fAg.clear();fStay=false;basis=''}renderFlt();render()});
