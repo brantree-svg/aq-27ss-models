@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Olga · AQ 27SS</title>
+<style>
+@font-face{font-family:P;src:url(font.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#fff;--ink:#111;--mute:#8a8a8a;--tile:#f1f1f1}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:P,-apple-system,system-ui,sans-serif;letter-spacing:0}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);display:flex;align-items:baseline;gap:12px;padding:18px 20px 14px;border-bottom:1px solid #e6e6e6}
+h1{margin:0;font-size:24px;font-weight:700}header span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;padding:6px}
+main button{position:relative;padding:0;border:0;background:var(--tile);aspect-ratio:3/4;overflow:hidden;cursor:zoom-in;display:block}
+main img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;transition:transform .3s ease}
+main button:hover img{transform:scale(1.03)}
+main i{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:9px;font-variant-numeric:tabular-nums}
+main button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lb{position:fixed;inset:0;z-index:20;background:#0b0b0b;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lt{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;color:#ddd;font-size:14px;font-variant-numeric:tabular-nums}
+.lb .st{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.lb .st::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:0 8px 16px;min-height:0}
+.sl img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb button.c,.lb button.n{border:0;background:none;color:#fff;cursor:pointer}
+.lb button.c{font-size:14px;padding:8px 4px}
+.lb button.n{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:28px;background:rgba(255,255,255,.08)}
+.lb button.n:hover{background:rgba(255,255,255,.18)}
+.lb .p{left:16px}.lb .x{right:16px}
+.lb svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6}
+@media(max-width:700px){main{grid-template-columns:repeat(3,1fr);gap:3px;padding:3px}header{padding:14px 14px 10px}h1{font-size:20px}.lb button.n{display:none}}
+</style></head><body>
+<header><h1>Olga</h1><span>100컷 · 사진을 누르면 크게 보기</span></header>
+<main id="g"></main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="크게 보기"><div class="lt"><span id="ct"></span><button class="c" id="cl">닫기</button></div><div class="st" id="st"></div>
+<button class="n p" id="pv" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="n x" id="nx" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<script>
+const L=[["001.jpg",573,860],["002.jpg",573,860],["003.jpg",645,860],["004.jpg",645,860],["005.jpg",645,860],["006.jpg",688,860],["007.jpg",717,860],["008.jpg",717,860],["009.jpg",717,860],["010.jpg",717,860],["011.jpg",688,860],["012.jpg",688,860],["013.jpg",688,860],["014.jpg",688,860],["015.jpg",688,860],["016.jpg",688,860],["017.jpg",717,860],["018.jpg",683,860],["019.jpg",683,860],["020.jpg",688,860],["021.jpg",646,860],["022.jpg",1356,860],["023.jpg",1270,860],["024.jpg",751,860],["025.jpg",616,860],["026.jpg",558,860],["027.jpg",563,860],["028.jpg",607,860],["029.jpg",603,860],["030.jpg",647,860],["031.jpg",570,860],["032.jpg",586,860],["033.jpg",586,860],["034.jpg",586,860],["035.jpg",586,860],["036.jpg",586,860],["037.jpg",586,860],["038.jpg",586,860],["039.jpg",586,860],["040.jpg",586,860],["041.jpg",586,860],["042.jpg",586,860],["043.jpg",586,860],["044.jpg",586,860],["045.jpg",688,860],["046.jpg",688,860],["047.jpg",688,860],["048.jpg",688,860],["049.jpg",688,860],["050.jpg",688,860],["051.jpg",688,860],["052.jpg",688,860],["053.jpg",688,860],["054.jpg",688,860],["055.jpg",688,860],["056.jpg",545,860],["057.jpg",547,860],["058.jpg",548,860],["059.jpg",860,860],["060.jpg",860,860],["061.jpg",645,860],["062.jpg",645,860],["063.jpg",645,860],["064.jpg",645,860],["065.jpg",645,860],["066.jpg",645,860],["067.jpg",645,860],["068.jpg",645,860],["069.jpg",645,860],["070.jpg",645,860],["071.jpg",645,860],["072.jpg",688,860],["073.jpg",573,860],["074.jpg",573,860],["075.jpg",651,860],["076.jpg",670,860],["077.jpg",670,860],["078.jpg",677,860],["079.jpg",671,860],["080.jpg",671,860],["081.jpg",670,860],["082.jpg",673,860],["083.jpg",671,860],["084.jpg",688,860],["085.jpg",688,860],["086.jpg",628,860],["087.jpg",645,860],["088.jpg",688,860],["089.jpg",688,860],["090.jpg",860,860],["091.jpg",860,860],["092.jpg",860,860],["093.jpg",860,860],["094.jpg",573,860],["095.jpg",573,860],["096.jpg",573,860],["097.jpg",573,860],["098.jpg",573,860],["099.jpg",573,860],["100.jpg",645,860]],$=id=>document.getElementById(id),st=$('st');let cur=0,open=false;
+$('g').innerHTML=L.map((p,i)=>`<button data-i="${i}" aria-label="${i+1}번 사진"><img src="th/${p[0]}" alt="Olga ${i+1}" loading="lazy"><i>${i+1}</i></button>`).join('');
+st.innerHTML=L.map((p,i)=>`<div class="sl"><img data-src="img/${p[0]}" width="${p[1]}" height="${p[2]}" alt="Olga ${i+1}"></div>`).join('');
+const sl=st.children;
+function load(i){for(let k=i-2;k<=i+2;k++){const im=sl[k]&&sl[k].firstChild;if(im&&!im.src)im.src=im.dataset.src}}
+function setC(i){cur=i;$('ct').textContent=(i+1)+' / '+L.length;load(i)}
+function show(i){$('lb').classList.add('open');open=true;document.body.style.overflow='hidden';load(i);requestAnimationFrame(()=>{st.scrollTo({left:i*st.clientWidth});setC(i)})}
+function close(){$('lb').classList.remove('open');open=false;document.body.style.overflow=''}
+function go(i){i=Math.max(0,Math.min(L.length-1,i));st.scrollTo({left:i*st.clientWidth,behavior:'smooth'})}
+$('g').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+st.addEventListener('scroll',()=>{const i=Math.round(st.scrollLeft/st.clientWidth);if(i!==cur)setC(i)},{passive:true});
+$('cl').onclick=close;$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(!open)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go(cur-1);else if(e.key==='ArrowRight')go(cur+1)});
+addEventListener('resize',()=>{if(open)st.scrollTo({left:cur*st.clientWidth})});
+</script></body></html>
